@@ -6,33 +6,46 @@ const articles = [
 
 export default function JournalSection() {
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12" id="journal">
-      <div className="section-heading">
+    <section className="journal-section" id="journal">
+      <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
+      <div className="journal-heading">
         <div>
-          <p className="eyebrow">Journal</p>
-          <h2 className="display-heading mt-4">Our take on design<br />and the culture</h2>
+          <p className="eyebrow inline-flex rounded-full border border-neutral-200 px-2 py-1">Journal</p>
+          <h2 className="mt-3 text-[clamp(1.8rem,3vw,3rem)] leading-[1.02] font-medium tracking-[-.055em]">Our take on design<br />and the culture</h2>
         </div>
-        <div className="flex items-center gap-6">
-          <p className="max-w-xs text-sm leading-6 text-neutral-500">Stay informed about our latest projects, trends, and industry insights.</p>
+        <div className="journal-heading-aside">
+          <p className="max-w-[230px] text-xs leading-[1.5] text-neutral-600">Stay informed about our latest projects, trends, and industry insights.</p>
           <a className="button-dark shrink-0" href="#journal">See all articles</a>
         </div>
       </div>
-      <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {articles.map((article) => (
-          <article className="journal-card" key={article.title}>
+      <div className="journal-grid">
+        {articles.map((article, index) => (
+          <article className={`journal-card ${index === 1 ? "journal-card-featured" : "journal-card-compact"}`} key={`${article.title}-${index}`}>
             <div
               aria-label={article.title}
               className="journal-image"
               role="img"
               style={{ backgroundImage: `url(https://images.unsplash.com/${article.image}?auto=format&fit=crop&w=900&q=85)` }}
             />
-            <div className="flex items-center justify-between pt-4 text-[10px] text-neutral-400">
-              <time>{article.date}</time>
-            </div>
-            <h3 className="mt-2 max-w-sm text-xl font-medium leading-tight tracking-[-.045em]">{article.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-neutral-500">{article.description}</p>
+            {index === 1 ? (
+              <div className="journal-featured-copy">
+                <time>{article.date}</time>
+                <h3>{article.title}</h3>
+                <p>{article.description}</p>
+              </div>
+            ) : (
+              <>
+                <div className="journal-avatar" aria-hidden="true" style={{ backgroundImage: `url(https://images.unsplash.com/${article.image}?auto=format&fit=crop&w=120&q=80)` }} />
+                <div className="journal-compact-copy">
+                  <time>{article.date}</time>
+                  <h3>{article.title}</h3>
+                  <p>{article.description}</p>
+                </div>
+              </>
+            )}
           </article>
         ))}
+      </div>
       </div>
     </section>
   );
