@@ -14,7 +14,7 @@ export default function JournalSection() {
             <h2>Our take on design<br />and the culture</h2>
           </div>
           
-          <p className="journal-heading-description ">
+          <p className="journal-heading-description w-54 ">
             <span className="ml-10" >Stay informed about our </span>
             <strong>latest projects</strong>
             <span>, </span>
