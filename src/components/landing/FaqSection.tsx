@@ -20,11 +20,11 @@ export default function FaqSection() {
       <div className="mx-auto grid max-w-[1440px] gap-3 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[.7fr_1.3fr] lg:px-12">
         <div className="flex flex-col justify-between rounded-xl bg-white p-6 sm:p-8">
           <div>
-            <p className="eyebrow inline-flex rounded-full border border-neutral-200 px-2 py-1">FAQ</p>
+            <p className="eyebrow inline-flex rounded-full border border-neutral-200 px-2 py-1 ">FAQ</p>
             <h2 className="mt-4 text-[clamp(1.8rem,3vw,3rem)] leading-[1.02] font-medium tracking-[-.055em]">Frequently Asked<br />Questions</h2>
           </div>
-          <p className="mt-10 max-w-sm text-sm leading-6 text-neutral-500 md:mt-12">
-            <span></span> We are an award winning brand design and development agency in
+          <p className="mt-10 max-w-60 text-sm leading-6 text-neutral-500 md:mt-12 ">
+            <span className="mr-10" ></span> <span className="font-bold " >We are an award winning brand design</span>  and development agency in
             world
           </p>
         </div>
