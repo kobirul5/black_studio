@@ -393,19 +393,66 @@ html {
 }
 
 .why-choose-video {
-  position: relative;
-  aspect-ratio: 2.4;
-  margin-top: 12px;
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100svh;
+  min-height: 100vh;
+  margin-left: calc(50% - 50vw);
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 0;
   background: #171313;
+}
+
+.scroll-video-track {
+  position: relative;
+  height: 155svh;
+  margin-top: 12px;
+}
+
+.scroll-video-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .why-choose-video::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgb(0 0 0 / 25%), transparent 50%);
+  background: linear-gradient(0deg, rgb(0 0 0 / 38%), transparent 48%);
   content: "";
+  pointer-events: none;
+}
+
+.scroll-video-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 28px;
+  left: max(24px, calc((100vw - 1392px) / 2));
+  color: rgb(255 255 255 / 78%);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
+@media (max-width: 700px) {
+  .scroll-video-track {
+    height: 125svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-video-track {
+    height: auto;
+  }
+
+  .why-choose-video {
+    position: relative;
+    height: min(70vh, 620px);
+    min-height: 320px;
+  }
 }
 
 .why-choose-play {
@@ -999,10 +1046,6 @@ html {
     grid-template-columns: minmax(0, 1fr) minmax(180px, .55fr);
     gap: 24px;
     padding: 24px;
-  }
-
-  .why-choose-video {
-    border-radius: 14px;
   }
 
   .why-choose-cards {

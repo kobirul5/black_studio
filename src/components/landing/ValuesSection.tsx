@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ScrollTriggeredVideo from "@/components/landing/ScrollTriggeredVideo";
 
 const values = [
   {
@@ -63,21 +63,7 @@ export default function ValuesSection() {
           </p>
         </div>
 
-        <div className="why-choose-video">
-          <Image
-            alt="Cinematic creative campaign preview"
-            className="object-cover"
-            fill
-            priority={false}
-            sizes="(max-width: 768px) 100vw, 1440px"
-            src="/become/1.jpg"
-          />
-          <span aria-hidden="true" className="why-choose-play">
-            <svg fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.8l-10 6.2a1.05 1.05 0 0 1-1.6-.9V5.8Z" />
-            </svg>
-          </span>
-        </div>
+        <ScrollTriggeredVideo />
 
         <div className="why-choose-cards">
           {values.map((value, index) => (
