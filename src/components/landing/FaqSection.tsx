@@ -24,7 +24,7 @@ export default function FaqSection() {
             <h2 className="mt-4 text-[clamp(1.8rem,3vw,3rem)] leading-[1.02] font-medium tracking-[-.055em]">Frequently Asked<br />Questions</h2>
           </div>
           <p className="mt-10 max-w-sm text-sm leading-6 text-neutral-500 md:mt-12">
-            We are an award winning brand design and development agency in
+            <span></span> We are an award winning brand design and development agency in
             world
           </p>
         </div>
