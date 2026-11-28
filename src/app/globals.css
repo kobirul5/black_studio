@@ -603,8 +603,8 @@
   }
 
   .hero-art {
-    height: auto;
-    aspect-ratio: 2.25 / 1;
+    height: clamp(300px, 26vw, 380px);
+    aspect-ratio: auto;
   }
 }
 
