@@ -778,7 +778,7 @@ html {
 
 .journal-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(180px, .8fr) auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   min-height: 188px;
   align-items: center;
   column-gap: clamp(20px, 4vw, 48px);
@@ -810,24 +810,21 @@ html {
   letter-spacing: -.055em;
 }
 
-.journal-heading-aside {
-  display: contents;
-}
-
-.journal-heading-aside p {
-  max-width: 230px;
+.journal-heading-description {
+  max-width: 250px;
   justify-self: center;
   color: #777;
   font-size: 12px;
   line-height: 1.5;
 }
 
-.journal-heading-aside p strong {
+.journal-heading-description strong {
   color: #111;
   font-weight: 600;
 }
 
-.journal-heading .button-dark {
+.journal-heading-button {
+  justify-self: end;
   min-height: 38px;
   padding: 0 17px;
   font-size: 10px;
@@ -941,18 +938,15 @@ html {
     padding: 22px;
   }
 
-  .journal-heading-aside {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 16px;
-  }
-
   .journal-heading-title {
-    grid-column: 1 / -1;
+    grid-column: auto;
   }
 
-  .journal-heading-aside p {
+  .journal-heading-description {
+    justify-self: start;
+  }
+
+  .journal-heading-button {
     justify-self: start;
   }
 

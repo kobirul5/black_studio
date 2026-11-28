@@ -13,17 +13,16 @@ export default function JournalSection() {
             <span className="journal-label">Journal</span>
             <h2>Our take on design<br />and the culture</h2>
           </div>
-          <div className="journal-heading-aside">
-            <p>
-              <span>Stay informed about our </span>
-              <strong>latest projects</strong>
-              <span>, </span>
-              <strong>trends</strong>
-              <span>, and </span>
-              <strong>industry insights.</strong>
-            </p>
-            <a className="button-dark shrink-0" href="#journal">See all articles</a>
-          </div>
+          
+          <p className="journal-heading-description ">
+            <span className="ml-10" >Stay informed about our </span>
+            <strong>latest projects</strong>
+            <span>, </span>
+            <strong>trends</strong>
+            <span>, and </span>
+            <strong>industry insights.</strong>
+          </p>
+          <a className="button-dark journal-heading-button" href="#journal">See all articles</a>
         </div>
         <div className="journal-grid">
           {articles.map((article, index) => (
