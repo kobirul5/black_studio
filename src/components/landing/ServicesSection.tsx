@@ -34,10 +34,10 @@ const services = [
 export default function ServicesSection() {
   return (
     <section className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-16 lg:px-12" id="services">
-      <div className="space-y-3">
+      <div className="service-card-stack">
         {services.map((service) => (
-          <article className="grid gap-2 md:grid-cols-2" key={service.name}>
-            <div className="relative min-h-64 overflow-hidden rounded-xl sm:min-h-80">
+          <article className="service-card grid gap-2 rounded-2xl bg-white md:grid-cols-2" key={service.name}>
+            <div className="relative min-h-56 overflow-hidden rounded-xl sm:min-h-80 md:min-h-[420px]">
               <Image
                 alt={`${service.name} project`}
                 className="object-cover"
@@ -46,7 +46,7 @@ export default function ServicesSection() {
                 src={service.image}
               />
             </div>
-            <div className="flex min-h-64 flex-col justify-between rounded-xl bg-[#f7f7f5] p-6 sm:min-h-80 sm:p-8 lg:p-10">
+            <div className="flex min-h-64 flex-col justify-between rounded-xl bg-[#f7f7f5] p-6 sm:min-h-80 sm:p-8 md:min-h-[420px] lg:p-10">
               <div>
                 <p className="eyebrow">Services</p>
                 <h2 className="mt-4 max-w-sm text-3xl leading-[1.05] font-medium tracking-[-.06em] sm:text-5xl">

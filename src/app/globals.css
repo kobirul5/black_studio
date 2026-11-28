@@ -375,6 +375,23 @@ html {
   stroke-width: 1.4;
 }
 
+.service-card-stack {
+  display: grid;
+  gap: 22px;
+}
+
+.service-card {
+  position: sticky;
+  top: 52px;
+  align-self: start;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 8%);
+}
+
+.service-card:nth-child(1) { z-index: 1; }
+.service-card:nth-child(2) { z-index: 2; }
+.service-card:nth-child(3) { z-index: 3; }
+.service-card:nth-child(4) { z-index: 4; }
+
 @keyframes partner-marquee-left {
   from {
     transform: translateX(0);
@@ -613,6 +630,10 @@ html {
 }
 
 @media (min-width: 768px) {
+  .service-card {
+    top: 82px;
+  }
+
   .testimonial-card {
     grid-template-columns: minmax(220px, 32%) minmax(0, 1fr);
   }
