@@ -47,7 +47,7 @@ function ValueIcon({ name }: { name: string }) {
 
 export default function ValuesSection() {
   return (
-    <section className="bg-[#f3f3f1] px-5 py-10 sm:px-8 sm:py-16 lg:px-12" id="studio">
+    <section className="values-section bg-[#f3f3f1] px-5 py-10 sm:px-8 sm:py-16 lg:px-12" id="studio">
       <div className="mx-auto max-w-[1440px]">
         <div className="why-choose-heading">
           <div>

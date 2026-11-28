@@ -2,33 +2,121 @@
 
 import { useEffect, useRef } from "react";
 
+const ZOOM_IN_END = 0.3;
+const ZOOM_OUT_START = 0.7;
+const VIDEO_ASPECT_RATIO = 64 / 27;
+
+function easeInOut(progress: number) {
+  const value = Math.min(1, Math.max(0, progress));
+  return value * value * (3 - 2 * value);
+}
+
 export default function ScrollTriggeredVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
+    const track = trackRef.current;
     const video = videoRef.current;
-    if (!stage || !video) return;
+    if (!stage || !track || !video) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !reduceMotion.matches) {
-          void video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.35 },
-    );
+    let frame = 0;
+    let shouldPlay = false;
+    let playbackPhase = false;
+    let playRequest = 0;
+    let rewindWhenReady = false;
 
-    observer.observe(stage);
-    return () => observer.disconnect();
+    const rewind = () => {
+      video.pause();
+      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+        video.currentTime = 0;
+        rewindWhenReady = false;
+      } else {
+        rewindWhenReady = true;
+      }
+    };
+
+    const handleLoadedMetadata = () => {
+      if (rewindWhenReady && !shouldPlay) {
+        video.currentTime = 0;
+        rewindWhenReady = false;
+      }
+    };
+
+    const startPlayback = () => {
+      shouldPlay = true;
+      const requestId = ++playRequest;
+      void video.play().then(() => {
+        if (!shouldPlay || requestId !== playRequest) video.pause();
+      }).catch(() => {
+        if (requestId === playRequest) shouldPlay = false;
+      });
+    };
+
+    const update = () => {
+      frame = 0;
+      const bounds = track.getBoundingClientRect();
+      const scrollDistance = Math.max(1, track.offsetHeight - stage.offsetHeight);
+      const progress = Math.min(1, Math.max(0, -bounds.top / scrollDistance));
+      let expand = 0;
+      if (!reduceMotion.matches) {
+        if (progress < ZOOM_IN_END) {
+          expand = easeInOut(progress / ZOOM_IN_END);
+        } else if (progress < ZOOM_OUT_START) {
+          expand = 1;
+        } else {
+          expand = easeInOut((1 - progress) / (1 - ZOOM_OUT_START));
+        }
+      }
+
+      const stageWidth = stage.clientWidth;
+      const stageHeight = stage.clientHeight;
+      const frameWidth = Math.min(stageWidth * 0.86, stageHeight * 0.66 * VIDEO_ASPECT_RATIO);
+      const frameHeight = frameWidth / VIDEO_ASPECT_RATIO;
+      stage.style.setProperty("--frame-x", `${(stageWidth - frameWidth) / 2}px`);
+      stage.style.setProperty("--frame-y", `${(stageHeight - frameHeight) / 2}px`);
+      stage.style.setProperty("--video-expand", String(Math.min(1, Math.max(0, expand))));
+
+      const playDuringHold = !reduceMotion.matches && progress >= ZOOM_IN_END && progress < ZOOM_OUT_START;
+      if (playDuringHold && !playbackPhase) {
+        playbackPhase = true;
+        startPlayback();
+      } else if (!playDuringHold && playbackPhase) {
+        playbackPhase = false;
+        shouldPlay = false;
+        playRequest += 1;
+        rewind();
+      }
+    };
+
+    const requestUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    video.addEventListener("loadedmetadata", handleLoadedMetadata);
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    reduceMotion.addEventListener("change", requestUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      reduceMotion.removeEventListener("change", requestUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      shouldPlay = false;
+      playbackPhase = false;
+      playRequest += 1;
+      rewind();
+    };
   }, []);
 
   return (
-    <div className="scroll-video-track">
+    <div className="scroll-video-track" ref={trackRef}>
       <div className="why-choose-video" ref={stageRef}>
         <video
           aria-label="Designers collaborating in a creative studio"
@@ -37,7 +125,7 @@ export default function ScrollTriggeredVideo() {
           muted
           playsInline
           poster="/become/1.jpg"
-          preload="metadata"
+          preload="none"
           ref={videoRef}
         >
           <source src="/studio-scroll-video.mp4" type="video/mp4" />

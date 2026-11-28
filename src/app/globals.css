@@ -396,31 +396,38 @@ html {
   position: sticky;
   top: 0;
   width: 100vw;
+  height: 100vh;
   height: 100svh;
-  min-height: 100vh;
   margin-left: calc(50% - 50vw);
   overflow: hidden;
   border-radius: 0;
-  background: #171313;
+  background: #f3f3f1;
+}
+
+.values-section {
+  overflow-x: clip;
 }
 
 .scroll-video-track {
   position: relative;
-  height: 155svh;
+  height: 240svh;
   margin-top: 12px;
 }
 
 .scroll-video-media {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: var(--frame-y, 17vh) var(--frame-x, 7vw);
+  width: auto;
+  height: auto;
+  border-radius: calc(24px * (1 - var(--video-expand, 0)));
   object-fit: cover;
+  will-change: inset, border-radius;
 }
 
 .why-choose-video::after {
   position: absolute;
-  inset: 0;
+  inset: var(--frame-y, 17vh) var(--frame-x, 7vw);
+  border-radius: calc(24px * (1 - var(--video-expand, 0)));
   background: linear-gradient(0deg, rgb(0 0 0 / 38%), transparent 48%);
   content: "";
   pointer-events: none;
@@ -435,11 +442,13 @@ html {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: .14em;
+  opacity: var(--video-expand, 0);
+  pointer-events: none;
 }
 
 @media (max-width: 700px) {
   .scroll-video-track {
-    height: 125svh;
+    height: 220svh;
   }
 }
 
@@ -450,30 +459,22 @@ html {
 
   .why-choose-video {
     position: relative;
-    height: min(70vh, 620px);
-    min-height: 320px;
+    width: min(calc(100vw - 40px), 1040px);
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 64 / 27;
+    margin: 16px auto;
   }
-}
 
-.why-choose-play {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 54px;
-  height: 54px;
-  place-items: center;
-  border-radius: 50%;
-  background: white;
-  color: #111;
-  transform: translate(-50%, -50%);
-}
+  .scroll-video-media,
+  .why-choose-video::after {
+    inset: 0;
+    border-radius: 24px;
+  }
 
-.why-choose-play svg {
-  width: 21px;
-  height: 21px;
-  margin-left: 3px;
+  .scroll-video-caption {
+    opacity: 0;
+  }
 }
 
 .why-choose-cards {
