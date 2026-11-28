@@ -49,6 +49,9 @@ export default function ScrollTriggeredVideo() {
       }
     };
 
+    const handlePlaying = () => stage.style.setProperty("--video-playing", "1");
+    const handlePause = () => stage.style.setProperty("--video-playing", "0");
+
     const startPlayback = () => {
       shouldPlay = true;
       const requestId = ++playRequest;
@@ -110,6 +113,8 @@ export default function ScrollTriggeredVideo() {
 
     update();
     video.addEventListener("loadedmetadata", handleLoadedMetadata);
+    video.addEventListener("playing", handlePlaying);
+    video.addEventListener("pause", handlePause);
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
     reduceMotion.addEventListener("change", requestUpdate);
@@ -121,6 +126,8 @@ export default function ScrollTriggeredVideo() {
       if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
       if (playbackStartFrame) window.cancelAnimationFrame(playbackStartFrame);
       video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      video.removeEventListener("playing", handlePlaying);
+      video.removeEventListener("pause", handlePause);
       shouldPlay = false;
       playbackPhase = false;
       playRequest += 1;
@@ -138,12 +145,16 @@ export default function ScrollTriggeredVideo() {
             loop
             muted
             playsInline
-            poster="/become/1.jpg"
-            preload="none"
+            preload="auto"
             ref={videoRef}
           >
             <source src="/studio-scroll-video.mp4" type="video/mp4" />
           </video>
+          <span aria-hidden="true" className="scroll-video-play">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.8l-10 6.2a1.05 1.05 0 0 1-1.6-.9V5.8Z" />
+            </svg>
+          </span>
         </div>
         <span className="scroll-video-caption">A CREATIVE TEAM, IN MOTION</span>
       </div>
