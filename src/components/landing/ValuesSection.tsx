@@ -1,17 +1,17 @@
 const values = [
-  { number: "01", title: "Curiosity first", body: "We ask better questions before we rush to find answers." },
-  { number: "02", title: "Made with care", body: "Details matter. The way it works matters just as much as how it looks." },
-  { number: "03", title: "Better together", body: "The best work happens when everyone brings something to the table." },
+  { number: "01", title: "Quality Partnership", body: "We are an award winning brand design and development agency in world. We are an award winning brand design and development agency in world" },
+  { number: "02", title: "Quality Partnership", body: "We are an award winning brand design and development agency in world. We are an award winning brand design and development agency in world" },
+  { number: "03", title: "Quality Partnership", body: "We are an award winning brand design and development agency in world. We are an award winning brand design and development agency in world" },
 ];
 
 export default function ValuesSection() {
   return (
-    <section className="bg-[#f3f3f1]" id="values">
+    <section className="bg-[#f3f3f1]" id="studio">
       <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 sm:px-8 sm:py-20 md:grid-cols-[.75fr_1.25fr] lg:px-12">
         <div>
-          <p className="eyebrow">The way we work</p>
-          <h2 className="display-heading mt-4 max-w-md">What makes Black different?</h2>
-          <p className="mt-4 max-w-sm text-sm leading-6 text-neutral-500">Good design is a team sport. We bring the right people into the room and make space for the best idea to win.</p>
+          <p className="eyebrow">Why Choose Us</p>
+          <h2 className="display-heading mt-4 max-w-md">Become Powerful Digital Experiences</h2>
+          <p className="mt-4 max-w-sm text-sm leading-6 text-neutral-500">Explore a selection of projects where strategy, creativity, and thoughtful design come together to help ambitious brands stand out and grow.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           {values.map((value) => (

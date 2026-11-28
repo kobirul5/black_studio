@@ -1,22 +1,23 @@
 const projects = [
-  { title: "Face to Face", type: "Brand identity", image: "photo-1534528741775-53994a69daeb" },
-  { title: "Works in Progress", type: "Digital experience", image: "photo-1497366754035-f200968a6e72" },
-  { title: "The New Standard", type: "Art direction", image: "photo-1494438639946-1ebd1d20bf85" },
-  { title: "Good Form", type: "E-commerce", image: "photo-1523275335684-37898b6baf30" },
-  { title: "After Hours", type: "Campaign", image: "photo-1519608487953-e999c86e7455" },
-  { title: "Seen / Unseen", type: "Digital product", image: "photo-1498050108023-c5249f4df085" },
+  { title: "Rivertel", type: "Webflow Templates", image: "photo-1534528741775-53994a69daeb" },
+  { title: "Rivertel", type: "Webflow Templates", image: "photo-1497366754035-f200968a6e72" },
+  { title: "Rivertel", type: "Webflow Templates", image: "photo-1494438639946-1ebd1d20bf85" },
+  { title: "Rivertel", type: "Webflow Templates", image: "photo-1523275335684-37898b6baf30" },
+  { title: "Rivertel", type: "Webflow Templates", image: "photo-1519608487953-e999c86e7455" },
+  { title: "Rivertel", type: "Webflow Templates", image: "photo-1498050108023-c5249f4df085" },
 ];
+const projectDescription = "Simplified communication with user-focused telecom interface design.";
 
 export default function ProjectGallerySection() {
   return (
-    <section className="bg-[#111111] text-white" id="project-gallery">
+    <section className="bg-[#111111] text-white" id="work">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="section-heading">
           <div>
-            <p className="eyebrow text-white/45">A selection of the good stuff</p>
-            <h2 className="display-heading mt-4 max-w-2xl">Different worlds.<br />Same attention to detail.</h2>
+            <p className="eyebrow text-white/45">Featured Work</p>
+            <h2 className="display-heading mt-4 max-w-2xl">Become Powerful Digital<br />Experiences</h2>
           </div>
-          <p className="max-w-xs text-sm leading-6 text-white/50">A small window into the range of things we love to make.</p>
+          <p className="max-w-xs text-sm leading-6 text-white/50">Explore a selection of projects where strategy, creativity, and thoughtful design come together to help ambitious brands stand out and grow.</p>
         </div>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5">
           {projects.map((project, index) => (
@@ -30,7 +31,7 @@ export default function ProjectGallerySection() {
                 <span aria-hidden="true" className="gallery-arrow">↗</span>
               </div>
               <div className="flex items-center justify-between gap-4 py-3">
-                <h3 className="text-sm font-medium">{project.title}</h3>
+                <h3 className="text-sm font-medium">{project.title} <span className="text-white/45">/2025</span><span className="mt-1 block text-xs font-normal text-white/50">{projectDescription}</span></h3>
                 <span className="text-xs text-white/45">{project.type}</span>
               </div>
             </article>

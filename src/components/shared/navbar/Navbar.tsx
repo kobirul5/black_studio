@@ -2,10 +2,11 @@ import Link from "next/link";
 import MobileMenu from "./MobileMenu";
 
 const navigation = [
+  { label: "Home", href: "#top" },
+  { label: "About", href: "#studio" },
+  { label: "Service", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
   { label: "Studio", href: "#studio" },
-  { label: "Journal", href: "#journal" },
 ];
 
 export default function Navbar() {
@@ -44,7 +45,7 @@ export default function Navbar() {
           className="hidden items-center gap-2 rounded-full bg-black px-5 py-3 text-[11px] font-semibold text-white transition-colors hover:bg-blue-700 sm:inline-flex"
           href="#contact"
         >
-          Start a project <span aria-hidden="true">↗</span>
+          Contact us
         </Link>
 
         <MobileMenu items={navigation} />

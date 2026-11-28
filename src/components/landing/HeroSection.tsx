@@ -6,7 +6,7 @@ export default function HeroSection() {
     <section className="studio-hero" id="top">
       <div className="hero-layout">
         <div className="hero-intro">
-          <p className="hero-brand">Black Design Studio</p>
+          <p className="hero-brand">© Black Design Studio</p>
 
           <p className="hero-intro-copy">
             We are an award winning

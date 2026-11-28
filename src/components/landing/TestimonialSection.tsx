@@ -1,14 +1,8 @@
 const testimonials = [
   {
-    quote: "They understood the heart of the brand before we had the words for it. The work gave us a whole new way to show up.",
-    name: "Maya R.",
-    role: "Founder, Common Ground",
-    image: "photo-1534528741775-53994a69daeb",
-  },
-  {
-    quote: "A rare team that can think strategically and still care deeply about every last pixel. The process felt like a proper partnership.",
-    name: "Jordan L.",
-    role: "Marketing Director, Offscript",
+    quote: "As a founder, finding the right creative team for our vision was a challenge until we discovered Black design. They quickly understood our needs, worked within our budget, and delivered thoughtful, high-quality designs with impressive speed and attention to detail.",
+    name: "George El Nachar",
+    role: "Founder, Trainmate · Dubai, United Arab Emirates",
     image: "photo-1500648767791-00dcc994a43e",
   },
 ];
@@ -18,15 +12,15 @@ export default function TestimonialSection() {
     <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Kind words from good people</p>
-          <h2 className="display-heading mt-4">A good partnership<br />makes good things.</h2>
+          <p className="eyebrow">Testimonial</p>
+          <h2 className="display-heading mt-4">What Makes Black design Different?<br />Discover what our clients have to say.</h2>
         </div>
         <div className="hidden gap-2 sm:flex" aria-hidden="true">
           <span className="carousel-control">←</span>
           <span className="carousel-control carousel-control-active">→</span>
         </div>
       </div>
-      <div className="mt-9 grid gap-4 md:grid-cols-2">
+      <div className="mt-9 grid gap-4">
         {testimonials.map((item) => (
           <figure className="testimonial-card" key={item.name}>
             <span aria-hidden="true" className="text-4xl leading-none text-blue-600">“</span>
