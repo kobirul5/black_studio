@@ -1,14 +1,14 @@
 import Image from "next/image";
 
 const projects = [
-  { title: "Rivertel", type: "Webflow Template", image: "/appImage/game%20app.png" },
-  { title: "Rivertel", type: "Webflow Template", image: "/appImage/webflow%20template.png" },
-  { title: "Rivertel", type: "Webflow Template", image: "/appImage/mobile%20app.png" },
-  { title: "Rivertel", type: "Webflow Template", image: "/appImage/shopify.png" },
-  { title: "Rivertel", type: "Webflow Template", image: "/appImage/webflow%20template.png" },
-  { title: "Rivertel", type: "Webflow Template", image: "/appImage/game%20app.png" },
-  { title: "Rivertel", type: "Webflow Template", image: "/appImage/shopify.png" },
-  { title: "Rivertel", type: "Webflow Template", image: "/appImage/mobile%20app.png" },
+  { title: "Face to Face", type: "Webflow Template", image: "/become/1.jpg" },
+  { title: "Works", type: "Webflow Template", image: "/become/2.jpg" },
+  { title: "TQA", type: "Webflow Template", image: "/become/3.jpg" },
+  { title: "Mobile App", type: "Webflow Template", image: "/become/4.jpg" },
+  { title: "Mobile Experience", type: "Webflow Template", image: "/become/5.jpg" },
+  { title: "Oasis Tech Pack", type: "Webflow Template", image: "/become/6.jpg" },
+  { title: "Seen", type: "Webflow Template", image: "/become/7.jpg" },
+  { title: "Asset Defense", type: "Webflow Template", image: "/become/8.png" },
 ];
 const projectDescription = "Simplified communication with user-focused telecom interface design.";
 
