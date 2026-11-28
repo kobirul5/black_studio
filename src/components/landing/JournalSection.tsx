@@ -7,7 +7,7 @@ const articles = [
 export default function JournalSection() {
   return (
     <section className="journal-section" id="journal">
-      <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
+      <div className="mx-auto max-w-360 px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
         <div className="journal-heading">
           <div className="journal-heading-title">
             <span className="journal-label">Journal</span>
