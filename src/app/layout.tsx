@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   title: "Black Design Studio — Digital experiences with a little more feeling",
   description:
     "Independent creative studio crafting distinctive brands, websites, and digital experiences.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
