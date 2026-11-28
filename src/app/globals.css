@@ -305,6 +305,10 @@ html {
   animation: partner-marquee-left 36s linear infinite;
 }
 
+.partner-marquee-top .partner-marquee-track {
+  animation-name: partner-marquee-right;
+}
+
 .partner-marquee-bottom .partner-marquee-track {
   animation-duration: 43s;
 }
@@ -377,6 +381,15 @@ html {
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes partner-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 
