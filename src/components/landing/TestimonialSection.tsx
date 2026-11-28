@@ -22,21 +22,20 @@ export default function TestimonialSection() {
       </div>
       <div className="mt-9 grid gap-4">
         {testimonials.map((item) => (
-          <figure className="testimonial-card" key={item.name}>
-            <span aria-hidden="true" className="text-4xl leading-none text-blue-600">“</span>
-            <blockquote className="mt-4 max-w-xl text-xl leading-[1.25] tracking-[-.045em] sm:text-2xl">{item.quote}</blockquote>
-            <figcaption className="mt-8 flex items-center gap-3">
-              <div
-                aria-label={item.name}
-                className="size-11 rounded-full bg-cover bg-center"
-                role="img"
-                style={{ backgroundImage: `url(https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=160&q=80)` }}
-              />
-              <span>
+          <figure className="testimonial-card md:grid md:grid-cols-[minmax(220px,32%)_1fr]" key={item.name}>
+            <div
+              aria-label={item.name}
+              className="min-h-64 rounded-xl bg-cover bg-center sm:min-h-80"
+              role="img"
+              style={{ backgroundImage: `url(https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=85)` }}
+            />
+            <div className="flex flex-col justify-between">
+              <blockquote className="mt-6 max-w-2xl text-lg leading-[1.4] tracking-[-.025em] sm:text-xl md:mt-0">{item.quote}</blockquote>
+              <figcaption className="mt-8">
                 <span className="block text-sm font-medium">{item.name}</span>
-                <span className="mt-0.5 block text-xs text-neutral-500">{item.role}</span>
-              </span>
-            </figcaption>
+                <span className="mt-1 block text-xs text-neutral-500">{item.role}</span>
+              </figcaption>
+            </div>
           </figure>
         ))}
       </div>

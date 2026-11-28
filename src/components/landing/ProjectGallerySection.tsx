@@ -1,10 +1,10 @@
+import Image from "next/image";
+
 const projects = [
-  { title: "Rivertel", type: "Webflow Templates", image: "photo-1534528741775-53994a69daeb" },
-  { title: "Rivertel", type: "Webflow Templates", image: "photo-1497366754035-f200968a6e72" },
-  { title: "Rivertel", type: "Webflow Templates", image: "photo-1494438639946-1ebd1d20bf85" },
-  { title: "Rivertel", type: "Webflow Templates", image: "photo-1523275335684-37898b6baf30" },
-  { title: "Rivertel", type: "Webflow Templates", image: "photo-1519608487953-e999c86e7455" },
-  { title: "Rivertel", type: "Webflow Templates", image: "photo-1498050108023-c5249f4df085" },
+  { title: "Rivertel", type: "Webflow Templates", image: "/appImage/game%20app.png" },
+  { title: "Rivertel", type: "Webflow Templates", image: "/appImage/webflow%20template.png" },
+  { title: "Rivertel", type: "Webflow Templates", image: "/appImage/mobile%20app.png" },
+  { title: "Rivertel", type: "Webflow Templates", image: "/appImage/shopify.png" },
 ];
 const projectDescription = "Simplified communication with user-focused telecom interface design.";
 
@@ -21,13 +21,19 @@ export default function ProjectGallerySection() {
         </div>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5">
           {projects.map((project, index) => (
-            <article className={`gallery-card ${index % 3 === 1 ? "sm:translate-y-8" : ""}`} key={project.title}>
+            <article className={`gallery-card ${index % 3 === 1 ? "sm:translate-y-8" : ""}`} key={`${project.title}-${index}`}>
               <div
                 aria-label={`${project.title} project preview`}
-                className="gallery-image"
+                className="gallery-image relative"
                 role="img"
-                style={{ backgroundImage: `url(https://images.unsplash.com/${project.image}?auto=format&fit=crop&w=1200&q=85)` }}
               >
+                <Image
+                  alt={`${project.title} project preview`}
+                  className="object-cover"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  src={project.image}
+                />
                 <span aria-hidden="true" className="gallery-arrow">↗</span>
               </div>
               <div className="flex items-center justify-between gap-4 py-3">
