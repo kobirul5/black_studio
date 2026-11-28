@@ -1,10 +1,14 @@
 import Image from "next/image";
 
 const projects = [
-  { title: "Rivertel", type: "Webflow Templates", image: "/appImage/game%20app.png" },
-  { title: "Rivertel", type: "Webflow Templates", image: "/appImage/webflow%20template.png" },
-  { title: "Rivertel", type: "Webflow Templates", image: "/appImage/mobile%20app.png" },
-  { title: "Rivertel", type: "Webflow Templates", image: "/appImage/shopify.png" },
+  { title: "Rivertel", type: "Webflow Template", image: "/appImage/game%20app.png" },
+  { title: "Rivertel", type: "Webflow Template", image: "/appImage/webflow%20template.png" },
+  { title: "Rivertel", type: "Webflow Template", image: "/appImage/mobile%20app.png" },
+  { title: "Rivertel", type: "Webflow Template", image: "/appImage/shopify.png" },
+  { title: "Rivertel", type: "Webflow Template", image: "/appImage/webflow%20template.png" },
+  { title: "Rivertel", type: "Webflow Template", image: "/appImage/game%20app.png" },
+  { title: "Rivertel", type: "Webflow Template", image: "/appImage/shopify.png" },
+  { title: "Rivertel", type: "Webflow Template", image: "/appImage/mobile%20app.png" },
 ];
 const projectDescription = "Simplified communication with user-focused telecom interface design.";
 
@@ -19,26 +23,28 @@ export default function ProjectGallerySection() {
           </div>
           <p className="max-w-xs text-sm leading-6 text-white/50">Explore a selection of projects where strategy, creativity, and thoughtful design come together to help ambitious brands stand out and grow.</p>
         </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5">
+        <div className="featured-work-grid mt-10">
           {projects.map((project, index) => (
-            <article className={`gallery-card ${index % 3 === 1 ? "sm:translate-y-8" : ""}`} key={`${project.title}-${index}`}>
-              <div
-                aria-label={`${project.title} project preview`}
-                className="gallery-image relative"
-                role="img"
-              >
+            <article
+              className={`featured-work-card ${index % 2 === 1 ? "featured-work-card-info-top" : ""}`}
+              key={`${project.title}-${index}`}
+            >
+              <div className="featured-work-info">
+                <div>
+                  <h3>{project.title} <span>/2025</span></h3>
+                  <p>{projectDescription}</p>
+                </div>
+                <span className="featured-work-type">{project.type}</span>
+              </div>
+              <div className="gallery-image relative">
                 <Image
-                  alt={`${project.title} project preview`}
+                  alt={`${project.title} project preview ${index + 1}`}
                   className="object-cover"
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
                   src={project.image}
                 />
                 <span aria-hidden="true" className="gallery-arrow">↗</span>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-3">
-                <h3 className="text-sm font-medium">{project.title} <span className="text-white/45">/2025</span><span className="mt-1 block text-xs font-normal text-white/50">{projectDescription}</span></h3>
-                <span className="text-xs text-white/45">{project.type}</span>
               </div>
             </article>
           ))}
