@@ -263,22 +263,121 @@ html {
   height: 100%;
 }
 
-.partner-wordmark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  color: #777;
-  font-size: clamp(11px, 1.1vw, 15px);
-  font-weight: 650;
-  letter-spacing: -.055em;
-  white-space: nowrap;
+.partners-section {
+  overflow: hidden;
+  padding: 18px 0 24px;
 }
 
-.partner-wordmark svg {
-  width: 21px;
-  height: 21px;
+.partners-heading {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto 12px;
+  padding: 0 16px;
+  color: #777;
+  font-size: 10px;
+}
+
+.partners-heading span {
+  color: #111;
+}
+
+.partners-heading p:last-child {
+  justify-self: end;
+}
+
+.partner-marquee {
+  overflow: hidden;
+}
+
+.partner-marquee + .partner-marquee {
+  margin-top: 6px;
+}
+
+.partner-marquee-track,
+.partner-marquee-group {
+  display: flex;
+  width: max-content;
+}
+
+.partner-marquee-track {
+  animation: partner-marquee-left 36s linear infinite;
+}
+
+.partner-marquee-bottom .partner-marquee-track {
+  animation-duration: 43s;
+}
+
+.partner-marquee:hover .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+.partner-marquee-group {
+  gap: 6px;
+  padding-right: 6px;
+}
+
+.partner-logo-card {
+  display: flex;
+  width: clamp(132px, 16vw, 220px);
+  height: clamp(56px, 7vw, 84px);
   flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #f0f0ef;
+  border-radius: 10px;
+  background: #fff;
+  color: #24292f;
+  font-size: clamp(10px, 1vw, 14px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+
+.partner-mark {
+  width: clamp(20px, 2.2vw, 30px);
+  height: clamp(20px, 2.2vw, 30px);
+  flex: 0 0 auto;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.6;
+}
+
+.partner-mark-wave {
+  fill: none;
+  stroke-width: 3;
+}
+
+.partner-mark-bars,
+.partner-mark-sound {
+  fill: none;
+  stroke-width: 4;
+}
+
+.partner-mark-monogram {
+  fill: currentColor;
+  stroke-width: 1;
+}
+
+.partner-mark-triangle .partner-mark-cutout {
+  fill: white;
+  stroke: white;
+}
+
+.partner-mark-swoosh {
+  stroke-width: 1.4;
+}
+
+@keyframes partner-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .work-row {
@@ -618,6 +717,10 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .partner-marquee-track {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {
