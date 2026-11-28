@@ -750,20 +750,17 @@ html {
 
 .faq-plus {
   display: grid;
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid #dededb;
-  border-radius: 50%;
-  font-size: 17px;
-  font-weight: 300;
+  color: #777;
+  font-size: 16px;
   transition: transform 200ms ease, background 200ms ease;
 }
 
-.faq-item[open] .faq-plus {
-  transform: rotate(45deg);
-  background: white;
+.faq-plus-open {
+  transform: rotate(180deg);
 }
 
 .journal-card {
