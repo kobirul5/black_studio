@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gadget Grove | Thoughtful Tech, Carefully Picked",
+  title: "Black Design Studio — Digital experiences with a little more feeling",
   description:
-    "Discover thoughtful tech and everyday essentials, carefully picked at Gadget Grove.",
+    "Independent creative studio crafting distinctive brands, websites, and digital experiences.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
