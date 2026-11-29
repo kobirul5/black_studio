@@ -50,9 +50,9 @@ export default function CircularRevealSection({
       // Distance from center of viewport to corners + buffer
       cachedMaxRadius = Math.hypot(vw / 2, vh / 2) + 24;
 
-      // Dedicated scroll distances for the circular portal opening and closing
-      cachedRevealDistance = Math.min(Math.round(vh * 0.75), 650);
-      cachedCloseDistance = Math.min(Math.round(vh * 0.75), 650);
+      // Dedicated scroll distances for the circular portal opening and closing (increased duration)
+      cachedRevealDistance = Math.min(Math.round(vh * 2.1), 2000);
+      cachedCloseDistance = Math.min(Math.round(vh * 2.1), 2000);
 
       // Measure content height
       const contentH = content.offsetHeight || vh;
