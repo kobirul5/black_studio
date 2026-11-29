@@ -48,22 +48,13 @@ export default function JournalSection() {
                 role="button"
                 aria-pressed={isFeatured}
               >
-                {/* Background image container for active / featured card state */}
+                {/* Single image that smoothly expands from avatar size to full card on hover */}
                 <div
                   aria-label={article.title}
-                  className="journal-image"
-                  role="img"
-                  style={{ backgroundImage: `url(https://images.unsplash.com/${article.image}?auto=format&fit=crop&w=900&q=85)` }}
-                />
-
-                {/* Avatar for compact / side card state */}
-                <div
                   className="journal-avatar"
-                  aria-hidden="true"
+                  role="img"
                   style={{
-                    backgroundImage: `url(https://images.unsplash.com/${article.image}?auto=format&fit=crop&w=120&q=80)`,
-                    opacity: isFeatured ? 0 : 1,
-                    pointerEvents: "none",
+                    backgroundImage: `url(https://images.unsplash.com/${article.image}?auto=format&fit=crop&w=900&q=85)`,
                   }}
                 />
 
