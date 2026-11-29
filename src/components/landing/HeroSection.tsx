@@ -3,7 +3,7 @@ import HeroArtwork from "./HeroArtwork";
 
 export default function HeroSection() {
   return (
-    <section className="studio-hero" id="top">
+    <section className="studio-hero mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12" id="top">
       <div className="hero-layout">
         <div className="hero-intro">
           <p className="hero-brand">© Black Design Studio</p>
