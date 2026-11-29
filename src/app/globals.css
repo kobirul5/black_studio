@@ -1255,26 +1255,15 @@ html {
    Featured Work — Scroll-Driven Circular Reveal Animation
    ============================================================ */
 
-.circular-reveal-section-track {
+.circular-reveal-section-container {
   position: relative;
   width: 100%;
+  overflow: hidden;
   isolation: isolate;
 }
 
-.circular-reveal-sticky-stage {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  overflow: hidden;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .circular-reveal-section-track {
-    height: auto !important;
-  }
-
-  .circular-reveal-sticky-stage {
-    position: relative !important;
+  .circular-reveal-section-container {
     overflow: visible !important;
   }
 }

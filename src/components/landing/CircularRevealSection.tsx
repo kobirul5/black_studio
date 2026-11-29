@@ -21,53 +21,19 @@ export default function CircularRevealSection({
   id = "work",
   bgColor = "#111111",
 }: CircularRevealSectionProps) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const backdropRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const track = trackRef.current;
-    const sticky = stickyRef.current;
+    const container = containerRef.current;
     const content = contentRef.current;
     const overlay = overlayRef.current;
-    const backdrop = backdropRef.current;
 
-    if (!track || !sticky || !content || !overlay || !backdrop) return;
+    if (!container || !content || !overlay) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId = 0;
-    let cachedContentHeight = 0;
-    let cachedMaxRadius = 0;
-    let cachedPinDistance = 0;
-
-    const calculateDimensions = () => {
-      const vh = window.innerHeight;
-      const vw = window.innerWidth;
-
-      // Distance from viewport center to any corner + buffer to cleanly clear corners
-      cachedMaxRadius = Math.hypot(vw / 2, vh / 2) + 24;
-
-      // Pin distance: responsive scroll distance for the circular expansion
-      cachedPinDistance = Math.min(Math.round(vh * 0.85), 750);
-
-      // Measure content height
-      const contentH = content.offsetHeight || vh;
-      cachedContentHeight = contentH;
-
-      if (reduceMotion.matches) {
-        track.style.height = "auto";
-        sticky.style.position = "relative";
-        content.style.clipPath = "none";
-        overlay.style.display = "none";
-        backdrop.style.display = "none";
-      } else {
-        track.style.height = `${cachedContentHeight + cachedPinDistance}px`;
-        sticky.style.position = "sticky";
-        backdrop.style.display = "block";
-      }
-    };
 
     const update = () => {
       rafId = 0;
@@ -78,26 +44,52 @@ export default function CircularRevealSection({
         return;
       }
 
-      const trackRect = track.getBoundingClientRect();
-      const scrolled = -trackRect.top;
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
 
-      if (scrolled <= 0) {
-        // Before entering: completely black, circle radius = 0
-        content.style.clipPath = "circle(0px at 50% 50vh)";
+      // Distance from center of viewport to corners + buffer
+      const maxRadius = Math.hypot(vw / 2, vh / 2) + 24;
+
+      // 1. Reveal/Close when entering or exiting at the TOP:
+      // When rect.top >= vh: section is completely below viewport (progress = 0)
+      // When rect.top <= 0: top of section has reached top of viewport (progress = 1)
+      const enterProgress = Math.min(1, Math.max(0, (vh - rect.top) / vh));
+
+      // 2. Reveal/Close when entering or exiting at the BOTTOM:
+      // When rect.bottom <= 0: section has completely left through top of viewport (progress = 0)
+      // When rect.bottom >= vh: bottom of section is at or below viewport bottom (progress = 1)
+      const exitProgress = Math.min(1, Math.max(0, rect.bottom / vh));
+
+      // Unified continuous reversible progress [0, 1]:
+      const progress = Math.min(enterProgress, exitProgress);
+
+      if (progress <= 0) {
+        // Section is completely outside the viewport
+        content.style.clipPath = "circle(0px at 50% 50%)";
         overlay.style.display = "block";
         overlay.style.opacity = "1";
-      } else if (scrolled < cachedPinDistance) {
-        // Active reveal phase: circular mask expands from center (50% 50vh)
-        const rawProgress = scrolled / cachedPinDistance;
-        const eased = easeInOut(rawProgress);
-        const radius = Math.round(cachedMaxRadius * eased);
-
-        content.style.clipPath = `circle(${radius}px at 50% 50vh)`;
-        overlay.style.display = "none";
-      } else {
-        // Fully revealed: remove clip-path so normal scrolling & interactions proceed
+      } else if (progress >= 1) {
+        // Section is fully in the intended viewing position
         content.style.clipPath = "none";
         overlay.style.display = "none";
+      } else {
+        // Active reveal or close animation
+        overlay.style.display = "none";
+
+        const eased = easeInOut(progress);
+        const radius = Math.round(maxRadius * eased);
+
+        // Calculate center of circular mask in section coordinates:
+        // When section is in viewport, targetCenterY aligns with exact center of viewport (50vh)
+        const targetCenterY = vh / 2 - rect.top;
+        const minCenterY = Math.max(0, -rect.top);
+        const maxCenterY = Math.min(rect.height, vh - rect.top);
+        const clampedCenterY = Math.round(
+          Math.max(minCenterY, Math.min(maxCenterY, targetCenterY))
+        );
+
+        content.style.clipPath = `circle(${radius}px at 50% ${clampedCenterY}px)`;
       }
     };
 
@@ -107,30 +99,16 @@ export default function CircularRevealSection({
       }
     };
 
-    const handleResize = () => {
-      calculateDimensions();
-      scheduleUpdate();
-    };
-
-    // ResizeObserver ensures height stays accurate even if fonts/images load late
-    const resizeObserver = new ResizeObserver(() => {
-      calculateDimensions();
-      scheduleUpdate();
-    });
-
-    resizeObserver.observe(content);
-    calculateDimensions();
     update();
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", handleResize);
-    reduceMotion.addEventListener("change", handleResize);
+    window.addEventListener("resize", scheduleUpdate);
+    reduceMotion.addEventListener("change", scheduleUpdate);
 
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", handleResize);
-      reduceMotion.removeEventListener("change", handleResize);
-      resizeObserver.disconnect();
+      window.removeEventListener("resize", scheduleUpdate);
+      reduceMotion.removeEventListener("change", scheduleUpdate);
       if (rafId) {
         window.cancelAnimationFrame(rafId);
       }
@@ -139,44 +117,30 @@ export default function CircularRevealSection({
 
   return (
     <div
-      className="circular-reveal-section-track relative w-full"
+      className="circular-reveal-section-container relative w-full overflow-hidden"
       id={id}
-      ref={trackRef}
+      ref={containerRef}
       style={{ backgroundColor: bgColor }}
     >
-      {/* Sticky viewport stage pinned at top: 0 during reveal */}
+      {/* Section content masked by circular clip-path */}
       <div
-        className="circular-reveal-sticky-stage sticky top-0 w-full overflow-hidden"
-        ref={stickyRef}
+        className="relative z-10 w-full"
+        ref={contentRef}
+        style={{ willChange: "clip-path" }}
       >
-        {/* Solid dark backdrop visible outside the expanding circle */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-0 pointer-events-none"
-          ref={backdropRef}
-          style={{ backgroundColor: bgColor }}
-        />
-
-        {/* Section content masked by circular clip-path */}
-        <div
-          className="relative z-10 w-full"
-          ref={contentRef}
-          style={{ willChange: "clip-path" }}
-        >
-          {children}
-        </div>
-
-        {/* Initial black overlay positioned above the section */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20"
-          ref={overlayRef}
-          style={{
-            backgroundColor: bgColor,
-            willChange: "opacity",
-          }}
-        />
+        {children}
       </div>
+
+      {/* Black overlay covering section when completely outside viewport */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20"
+        ref={overlayRef}
+        style={{
+          backgroundColor: bgColor,
+          willChange: "opacity",
+        }}
+      />
     </div>
   );
 }
