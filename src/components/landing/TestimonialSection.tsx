@@ -9,6 +9,7 @@ const testimonials = [
     name: "Elena Rostova",
     role: "Head of Product, Veloce Labs · Stockholm, Sweden",
     image: "photo-1534528741775-53994a69daeb",
+    video: "/studio-scroll-video.mp4",
   },
   {
     quote:
@@ -16,6 +17,7 @@ const testimonials = [
     name: "George El Nachar",
     role: "Founder, Trainmate · Dubai, United Arab Emirates",
     image: "photo-1500648767791-00dcc994a43e",
+    video: "/studio-scroll-video.mp4",
   },
   {
     quote:
@@ -23,6 +25,7 @@ const testimonials = [
     name: "Marcus Vance",
     role: "Chief Marketing Officer, Hyperion AI · San Francisco, USA",
     image: "photo-1507003211169-0a1dd7228f2d",
+    video: "/studio-scroll-video.mp4",
   },
   {
     quote:
@@ -30,6 +33,7 @@ const testimonials = [
     name: "Sofia Al-Mansoor",
     role: "Creative Director, Lumina Retail · London, UK",
     image: "photo-1573496359142-b8d87734a5a2",
+    video: "/studio-scroll-video.mp4",
   },
   {
     quote:
@@ -37,8 +41,60 @@ const testimonials = [
     name: "David Chen",
     role: "Co-Founder & CEO, Pulse Studio · Singapore",
     image: "photo-1522075469751-3a6694fb2f61",
+    video: "/studio-scroll-video.mp4",
   },
 ];
+
+function TestimonialCard({ item }: { item: (typeof testimonials)[number] }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleMouseEnter = () => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
+  };
+
+  return (
+    <figure
+      className="testimonial-card md:grid md:grid-cols-[minmax(220px,32%)_1fr]"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="relative min-h-64 overflow-hidden rounded-xl sm:min-h-80">
+        <video
+          aria-label={item.name}
+          className="absolute inset-0 h-full w-full object-cover"
+          loop
+          muted
+          playsInline
+          poster={`https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=85`}
+          preload="metadata"
+          ref={videoRef}
+          src={item.video}
+        />
+      </div>
+      <div className="flex flex-col justify-between">
+        <blockquote className="mt-6 max-w-2xl text-lg leading-[1.4] tracking-[-.025em] sm:text-xl md:mt-0">
+          &ldquo;{item.quote}&rdquo;
+        </blockquote>
+        <figcaption className="mt-8">
+          <span className="block text-sm font-semibold tracking-tight text-neutral-900">
+            {item.name}
+          </span>
+          <span className="mt-1 block text-xs text-neutral-500">
+            {item.role}
+          </span>
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
 
 export default function TestimonialSection() {
   const [currentIndex, setCurrentIndex] = useState(1);
@@ -135,29 +191,7 @@ export default function TestimonialSection() {
                 key={`${item.name}-${index}`}
                 onClick={() => !isCenter && setCurrentIndex(index)}
               >
-                <figure className="testimonial-card md:grid md:grid-cols-[minmax(220px,32%)_1fr]">
-                  <div
-                    aria-label={item.name}
-                    className="min-h-64 rounded-xl bg-cover bg-center sm:min-h-80"
-                    role="img"
-                    style={{
-                      backgroundImage: `url(https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=85)`,
-                    }}
-                  />
-                  <div className="flex flex-col justify-between">
-                    <blockquote className="mt-6 max-w-2xl text-lg leading-[1.4] tracking-[-.025em] sm:text-xl md:mt-0">
-                      &ldquo;{item.quote}&rdquo;
-                    </blockquote>
-                    <figcaption className="mt-8">
-                      <span className="block text-sm font-semibold tracking-tight text-neutral-900">
-                        {item.name}
-                      </span>
-                      <span className="mt-1 block text-xs text-neutral-500">
-                        {item.role}
-                      </span>
-                    </figcaption>
-                  </div>
-                </figure>
+                <TestimonialCard item={item} />
               </div>
             );
           })}
