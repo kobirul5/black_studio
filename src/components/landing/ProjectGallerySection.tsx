@@ -15,7 +15,7 @@ const projectDescription = "Simplified communication with user-focused telecom i
 
 export default function ProjectGallerySection() {
   return (
-    <CircularRevealSection bgColor="#111111" id="work">
+    <CircularRevealSection bgColor="#ffffff" id="work">
       <section className="bg-[#111111] text-white">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
           <div className="section-heading">
