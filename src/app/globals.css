@@ -163,7 +163,7 @@ html {
 }
 
 .studio-hero {
-  padding: 0 8px 18px;
+  /* width and horizontal padding controlled by container classes */
 }
 
 .hero-layout {
@@ -274,9 +274,21 @@ html {
   align-items: center;
   max-width: 1440px;
   margin: 0 auto 12px;
-  padding: 0 16px;
+  padding: 0 20px;
   color: #777;
   font-size: 10px;
+}
+
+@media (min-width: 640px) {
+  .partners-heading {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .partners-heading {
+    padding: 0 48px;
+  }
 }
 
 .partners-heading span {
@@ -1290,10 +1302,6 @@ html {
     grid-template-columns: minmax(220px, 32%) minmax(0, 1fr);
   }
 
-  .studio-hero {
-    padding: 0 16px 28px;
-  }
-
   .hero-intro {
     aspect-ratio: 2.25 / 1;
     grid-template-columns: minmax(0, 1fr) 230px;
@@ -1346,10 +1354,6 @@ html {
 }
 
 @media (min-width: 1024px) {
-  .studio-hero {
-    padding: 0 16px 28px;
-  }
-
   .hero-layout {
     display: block;
     height: auto;
