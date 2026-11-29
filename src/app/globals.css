@@ -933,14 +933,34 @@ html {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
   gap: 8px;
   margin-top: 16px;
+  transition: grid-template-columns 450ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.journal-grid[data-active="0"] {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.journal-grid[data-active="1"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
+}
+
+.journal-grid[data-active="2"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.8fr);
+}
+
+.journal-card {
+  position: relative;
+  min-width: 0;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 400ms ease, color 400ms ease, transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 400ms ease;
 }
 
 .journal-card-compact {
   padding: 22px;
-}
-
-.journal-card-compact .journal-image {
-  display: none;
 }
 
 .journal-avatar {
@@ -949,6 +969,7 @@ html {
   border-radius: 8px;
   background-position: center;
   background-size: cover;
+  transition: opacity 350ms ease, transform 350ms ease;
 }
 
 .journal-compact-copy {
@@ -956,6 +977,7 @@ html {
   right: 22px;
   bottom: 22px;
   left: 22px;
+  transition: opacity 350ms ease, transform 350ms ease;
 }
 
 .journal-card time {
@@ -963,6 +985,7 @@ html {
   margin-bottom: 7px;
   color: #888;
   font-size: 9px;
+  transition: color 350ms ease;
 }
 
 .journal-card-compact h3 {
@@ -971,6 +994,7 @@ html {
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -.035em;
+  transition: color 350ms ease;
 }
 
 .journal-card-compact p {
@@ -982,6 +1006,7 @@ html {
   line-height: 1.45;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  transition: color 350ms ease;
 }
 
 .journal-card-featured {
@@ -989,15 +1014,29 @@ html {
   color: white;
 }
 
-.journal-card-featured::after {
+.journal-card::after {
   position: absolute;
   inset: 35% 0 0;
   background: linear-gradient(transparent, rgb(0 0 0 / 80%));
   content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.journal-card-featured::after {
+  opacity: 1;
+}
+
+.journal-card .journal-image {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease, transform 650ms cubic-bezier(.2,.7,.2,1);
 }
 
 .journal-card-featured .journal-image {
   opacity: .9;
+  pointer-events: auto;
 }
 
 .journal-featured-copy {
@@ -1006,6 +1045,7 @@ html {
   right: 20px;
   bottom: 18px;
   left: 20px;
+  transition: opacity 350ms ease, transform 350ms ease;
 }
 
 .journal-card-featured time {
@@ -1052,7 +1092,10 @@ html {
     margin-bottom: 10px;
   }
 
-  .journal-grid {
+  .journal-grid,
+  .journal-grid[data-active="0"],
+  .journal-grid[data-active="1"],
+  .journal-grid[data-active="2"] {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1075,7 +1118,10 @@ html {
 }
 
 @media (max-width: 460px) {
-  .journal-grid {
+  .journal-grid,
+  .journal-grid[data-active="0"],
+  .journal-grid[data-active="1"],
+  .journal-grid[data-active="2"] {
     grid-template-columns: 1fr;
   }
 
