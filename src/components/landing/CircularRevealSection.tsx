@@ -23,22 +23,25 @@ export default function CircularRevealSection({
 }: CircularRevealSectionProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
+  const maskWrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const track = trackRef.current;
     const sticky = stickyRef.current;
+    const maskWrapper = maskWrapperRef.current;
     const content = contentRef.current;
     const overlay = overlayRef.current;
 
-    if (!track || !sticky || !content || !overlay) return;
+    if (!track || !sticky || !maskWrapper || !content || !overlay) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId = 0;
     let cachedContentHeight = 0;
     let cachedMaxRadius = 0;
     let cachedRevealDistance = 0;
+    let cachedCloseDistance = 0;
 
     const calculateDimensions = () => {
       const vh = window.innerHeight;
@@ -47,22 +50,33 @@ export default function CircularRevealSection({
       // Distance from center of viewport to corners + buffer
       cachedMaxRadius = Math.hypot(vw / 2, vh / 2) + 24;
 
-      // Dedicated scroll distance for the circular portal opening/closing
+      // Dedicated scroll distances for the circular portal opening and closing
       cachedRevealDistance = Math.min(Math.round(vh * 0.75), 650);
+      cachedCloseDistance = Math.min(Math.round(vh * 0.75), 650);
 
       // Measure content height
       const contentH = content.offsetHeight || vh;
       cachedContentHeight = contentH;
 
+      const contentScrollDistance = Math.max(0, cachedContentHeight - vh);
+      const holdDistance = Math.max(contentScrollDistance, Math.round(vh * 0.5));
+
       if (reduceMotion.matches) {
         track.style.height = "auto";
         sticky.style.position = "relative";
-        content.style.clipPath = "none";
+        sticky.style.height = "auto";
+        sticky.style.overflow = "visible";
+        maskWrapper.style.clipPath = "none";
+        content.style.transform = "none";
         overlay.style.display = "none";
       } else {
-        // Track height = content height + dedicated reveal scroll distance
-        track.style.height = `${cachedContentHeight + cachedRevealDistance}px`;
+        // Track height = Viewport + Reveal Distance + Hold Distance + Close Distance
+        track.style.height = `${
+          vh + cachedRevealDistance + holdDistance + cachedCloseDistance
+        }px`;
         sticky.style.position = "sticky";
+        sticky.style.height = "100vh";
+        sticky.style.overflow = "hidden";
       }
     };
 
@@ -70,32 +84,73 @@ export default function CircularRevealSection({
       rafId = 0;
 
       if (reduceMotion.matches) {
-        content.style.clipPath = "none";
+        maskWrapper.style.clipPath = "none";
+        content.style.transform = "none";
         overlay.style.display = "none";
         return;
       }
 
       const trackRect = track.getBoundingClientRect();
       const scrolled = -trackRect.top;
+      const vh = window.innerHeight;
+
+      const contentScrollDistance = Math.max(0, cachedContentHeight - vh);
+      const holdDistance = Math.max(contentScrollDistance, Math.round(vh * 0.5));
+
+      const revealEnd = cachedRevealDistance;
+      const holdEnd = revealEnd + holdDistance;
+      const closeEnd = holdEnd + cachedCloseDistance;
 
       if (scrolled <= 0) {
-        // 1. Initial entrance: section enters viewport normally under solid black overlay
-        // Zero circular reveal while section is still moving upward into view
-        content.style.clipPath = "circle(0px at 50% 50vh)";
+        // Phase 0: Normal entrance under solid black overlay
+        // Zero circular reveal while the section is still scrolling into view
+        maskWrapper.style.clipPath = "circle(0px at 50% 50%)";
+        content.style.transform = "translate3d(0, 0px, 0)";
         overlay.style.display = "block";
         overlay.style.opacity = "1";
-      } else if (scrolled < cachedRevealDistance) {
-        // 2. Fullscreen reached: section pins at top: 0 and circular portal expands
+      } else if (scrolled < revealEnd) {
+        // Phase 1: Section reached fullscreen -> Pinned circular reveal expands from center
         overlay.style.display = "none";
+        content.style.transform = "translate3d(0, 0px, 0)";
+
         const progress = scrolled / cachedRevealDistance;
         const eased = easeInOut(progress);
         const radius = Math.round(cachedMaxRadius * eased);
 
-        content.style.clipPath = `circle(${radius}px at 50% 50vh)`;
-      } else {
-        // 3. Fully revealed: section unpins and scrolls normally through all cards
-        content.style.clipPath = "none";
+        // Circular mask applied to maskWrapper (centered at exact 50% 50% of viewport)
+        maskWrapper.style.clipPath = `circle(${radius}px at 50% 50%)`;
+      } else if (scrolled < holdEnd) {
+        // Phase 2: Fully visible -> Smooth content scrolling through all cards
         overlay.style.display = "none";
+        maskWrapper.style.clipPath = "none";
+
+        const holdProgress = (scrolled - revealEnd) / holdDistance;
+        const contentOffset = Math.round(contentScrollDistance * holdProgress);
+        content.style.transform = `translate3d(0, -${contentOffset}px, 0)`;
+      } else if (scrolled <= closeEnd) {
+        // Phase 3: Reached end of cards -> Pinned circular close shrinks toward center
+        overlay.style.display = "none";
+        content.style.transform = `translate3d(0, -${contentScrollDistance}px, 0)`;
+
+        const closeScrolled = scrolled - holdEnd;
+        const closeProgress = Math.min(1, Math.max(0, closeScrolled / cachedCloseDistance));
+        const remaining = 1 - closeProgress;
+
+        if (remaining <= 0) {
+          maskWrapper.style.clipPath = "circle(0px at 50% 50%)";
+          overlay.style.display = "block";
+          overlay.style.opacity = "1";
+        } else {
+          const eased = easeInOut(remaining);
+          const radius = Math.round(cachedMaxRadius * eased);
+          maskWrapper.style.clipPath = `circle(${radius}px at 50% 50%)`;
+        }
+      } else {
+        // Phase 4: Closing animation fully completed -> Completely black, exits to next section
+        maskWrapper.style.clipPath = "circle(0px at 50% 50%)";
+        content.style.transform = `translate3d(0, -${contentScrollDistance}px, 0)`;
+        overlay.style.display = "block";
+        overlay.style.opacity = "1";
       }
     };
 
@@ -141,21 +196,29 @@ export default function CircularRevealSection({
       ref={trackRef}
       style={{ backgroundColor: bgColor }}
     >
-      {/* Sticky container pins at top: 0 only during the dedicated reveal phase */}
+      {/* Sticky viewport stage pinned at top: 0 during reveal, hold, and close */}
       <div
-        className="circular-reveal-sticky-stage sticky top-0 w-full"
+        className="circular-reveal-sticky-stage sticky top-0 w-full overflow-hidden"
         ref={stickyRef}
+        style={{ height: "100vh", backgroundColor: bgColor }}
       >
-        {/* Section content masked by circular clip-path */}
+        {/* Masked viewport container: clip-path is applied to this viewport-sized element */}
         <div
-          className="relative z-10 w-full"
-          ref={contentRef}
+          className="relative h-full w-full overflow-hidden"
+          ref={maskWrapperRef}
           style={{ willChange: "clip-path" }}
         >
-          {children}
+          {/* Section content translated during the fully visible hold phase */}
+          <div
+            className="relative z-10 w-full"
+            ref={contentRef}
+            style={{ willChange: "transform" }}
+          >
+            {children}
+          </div>
         </div>
 
-        {/* Black overlay covering section completely during initial entrance */}
+        {/* Black overlay covering section completely during entrance & exit */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-20"
