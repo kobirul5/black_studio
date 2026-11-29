@@ -56,7 +56,7 @@ export default function TestimonialSection() {
     setCurrentIndex((prev) => (prev < total - 1 ? prev + 1 : 0));
   };
 
-  // Calculate pixel offset dynamically to keep the active card centered in the container
+  // Recalculate pixel offset dynamically to ensure the active card is centered in the container
   useEffect(() => {
     const updateOffset = () => {
       if (!containerRef.current || !trackRef.current) return;
@@ -74,8 +74,12 @@ export default function TestimonialSection() {
     };
 
     updateOffset();
+    const timer = setTimeout(updateOffset, 50);
     window.addEventListener("resize", updateOffset);
-    return () => window.removeEventListener("resize", updateOffset);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", updateOffset);
+    };
   }, [currentIndex]);
 
   return (
@@ -90,7 +94,7 @@ export default function TestimonialSection() {
           </h2>
         </div>
 
-        {/* Carousel Arrow Controls */}
+        {/* Carousel Arrow Navigation */}
         <div className="flex items-center gap-3">
           <button
             aria-label="Previous testimonial"
@@ -117,7 +121,7 @@ export default function TestimonialSection() {
           className="testimonial-track"
           ref={trackRef}
           style={{
-            transform: `translateX(-${offset}px)`,
+            transform: `translate3d(-${offset}px, 0, 0)`,
           }}
         >
           {testimonials.map((item, index) => {
