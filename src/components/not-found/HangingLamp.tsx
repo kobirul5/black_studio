@@ -2,11 +2,10 @@
 
 export default function HangingLamp() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-35 flex h-[900px] justify-center overflow-visible">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-[700px] justify-center overflow-visible">
       {/* 
         Single Unified Pendulum Assembly:
-        The wire, lamp fixture, and downward light beam are ALL children of this assembly.
-        They share the exact same transform matrix and swing together in 100% perfect physical sync.
+        Swings smoothly from left to right and right to left from ceiling pivot.
       */}
       <div className="lamp-pendulum-assembly relative flex flex-col items-center">
         {/* Top ceiling wire */}
@@ -42,12 +41,11 @@ export default function HangingLamp() {
                   <stop offset="100%" stopColor="rgba(255,255,255,0)" />
                 </linearGradient>
 
-                {/* Inner illuminated rim gradient */}
-                <linearGradient id="rim-glow" x1="10" y1="70" x2="150" y2="82" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#fffaeb" />
-                  <stop offset="40%" stopColor="#ffffff" />
-                  <stop offset="70%" stopColor="#fff8e7" />
-                  <stop offset="100%" stopColor="#eedcb3" />
+                {/* Inner illuminated reflector mouth */}
+                <linearGradient id="inner-mouth-glow" x1="80" y1="62" x2="80" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#fff8e8" />
+                  <stop offset="50%" stopColor="#ffffff" />
+                  <stop offset="100%" stopColor="#fdeed0" />
                 </linearGradient>
 
                 {/* Bulb warm glow */}
@@ -69,89 +67,97 @@ export default function HangingLamp() {
                 fill="url(#shade-sheen)"
               />
 
-              {/* Lower Oval Opening */}
+              {/* Lower Oval Opening: Illuminated inner reflector */}
               <ellipse
                 cx="80"
                 cy="72"
                 rx="71"
                 ry="10"
-                fill="#18181a"
+                fill="url(#inner-mouth-glow)"
                 stroke="#2a2a2e"
                 strokeWidth="1.2"
               />
 
-              {/* Inner glowing lip matching reference */}
+              {/* Inner glowing lip highlight matching reference */}
               <path
                 d="M 12 73 Q 80 83 148 73 Q 80 80 12 73 Z"
-                fill="url(#rim-glow)"
-                opacity="0.95"
+                fill="#ffffff"
+                opacity="0.98"
               />
 
-              {/* Central bulb element */}
+              {/* Central incandescent bulb element */}
               <ellipse
                 cx="80"
-                cy="70"
-                rx="9"
-                ry="4"
-                fill="url(#bulb-glow)"
+                cy="71"
+                rx="14"
+                ry="5"
+                fill="#ffffff"
               />
             </svg>
 
-            {/* Glowing inner aperture highlight strictly at the bottom */}
+            {/* Glowing aperture bulb bloom */}
             <div className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2">
-              <div className="h-1.5 w-14 rounded-full bg-white opacity-95 blur-[2px]" />
+              <div className="h-2 w-14 rounded-full bg-white opacity-95 blur-[2px]" />
               <div className="absolute -inset-1 rounded-full bg-amber-100/40 blur-[4px]" />
             </div>
           </div>
         </div>
 
         {/* 
-          Downward Volumetric Light Beam:
-          Physically connected to the bottom of the lamp fixture inside the same assembly.
-          Moves and swings 100% in lockstep with the lamp — never stationary.
-          Uses layered soft blurred gradients that spread downward from the lamp mouth.
+          Single Realistic Volumetric Light Beam:
+          - Originates directly from the illuminated mouth of the hanging lamp.
+          - Single, continuous downward conical light shaft with soft feathered edges.
+          - Moves and swings in 100% lockstep with the lamp assembly.
+          - Fades smoothly into the background with zero upward spill.
         */}
         <div className="relative -mt-1 pointer-events-none flex flex-col items-center">
-          {/* Layer 1: Wide soft atmospheric spread */}
-          <div
-            className="absolute top-0 h-[640px] w-[620px] sm:h-[720px] sm:w-[780px]"
-            style={{
-              clipPath: "polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%)",
-              background:
-                "linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 250, 240, 0.22) 22%, rgba(255, 245, 230, 0.08) 54%, rgba(255, 245, 225, 0.02) 80%, rgba(17, 17, 19, 0) 100%)",
-              filter: "blur(28px)",
-              mixBlendMode: "screen",
-            }}
-          />
+          <svg
+            className="pointer-events-none"
+            width="560"
+            height="520"
+            viewBox="0 0 560 520"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ mixBlendMode: "screen", overflow: "visible" }}
+          >
+            <defs>
+              <linearGradient id="lamp-beam-grad" x1="280" y1="0" x2="280" y2="490" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.65" />
+                <stop offset="14%" stopColor="#fffaf0" stopOpacity="0.45" />
+                <stop offset="38%" stopColor="#f5f0e6" stopOpacity="0.22" />
+                <stop offset="68%" stopColor="#e8e2d5" stopOpacity="0.07" />
+                <stop offset="100%" stopColor="#111113" stopOpacity="0" />
+              </linearGradient>
 
-          {/* Layer 2: Main visible conical light beam */}
-          <div
-            className="absolute top-0 h-[620px] w-[500px] sm:h-[680px] sm:w-[620px]"
-            style={{
-              clipPath: "polygon(42% 0%, 58% 0%, 96% 100%, 4% 100%)",
-              background:
-                "linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 252, 245, 0.38) 20%, rgba(255, 248, 235, 0.15) 50%, rgba(255, 248, 235, 0.03) 78%, rgba(17, 17, 19, 0) 100%)",
-              filter: "blur(14px)",
-              mixBlendMode: "screen",
-            }}
-          />
+              <filter id="beam-soft-edge" x="-20%" y="-10%" width="140%" height="130%">
+                <feGaussianBlur stdDeviation="12" />
+              </filter>
 
-          {/* Layer 3: Intense inner core beam */}
-          <div
-            className="absolute top-0 h-[500px] w-[340px] sm:h-[560px] sm:w-[420px]"
-            style={{
-              clipPath: "polygon(44% 0%, 56% 0%, 88% 100%, 12% 100%)",
-              background:
-                "linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.50) 18%, rgba(255, 252, 245, 0.20) 44%, rgba(255, 250, 240, 0.04) 75%, rgba(17, 17, 19, 0) 100%)",
-              filter: "blur(8px)",
-              mixBlendMode: "screen",
-            }}
-          />
+              <clipPath id="lamp-bottom-clip">
+                <rect x="-100" y="0" width="760" height="600" />
+              </clipPath>
+            </defs>
 
-          {/* Layer 4: Glowing aperture bloom right at the lamp opening */}
-          <div
-            className="absolute -top-1 h-3 w-28 rounded-full bg-white opacity-95 blur-[2px]"
-          />
+            <g clipPath="url(#lamp-bottom-clip)">
+              {/* Single soft conical volumetric light shaft */}
+              <polygon
+                points="210,1 350,1 460,490 100,490"
+                fill="url(#lamp-beam-grad)"
+                filter="url(#beam-soft-edge)"
+              />
+
+              {/* Soft aperture emission hotspot at lamp mouth */}
+              <ellipse
+                cx="280"
+                cy="1"
+                rx="68"
+                ry="6"
+                fill="#ffffff"
+                opacity="0.9"
+                filter="url(#beam-soft-edge)"
+              />
+            </g>
+          </svg>
         </div>
       </div>
     </div>

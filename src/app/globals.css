@@ -1452,13 +1452,13 @@ html {
 
 @keyframes lamp-pendulum {
   0% {
-    transform: rotate(12deg);
+    transform: rotate(8deg);
   }
   50% {
-    transform: rotate(-12deg);
+    transform: rotate(-8deg);
   }
   100% {
-    transform: rotate(12deg);
+    transform: rotate(8deg);
   }
 }
 
@@ -1471,6 +1471,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .lamp-pendulum-assembly {
     animation: none;
-    transform: rotate(-6deg);
+    transform: rotate(-5deg);
   }
 }
