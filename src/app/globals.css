@@ -1445,3 +1445,47 @@ html {
     transition-duration: .01ms;
   }
 }
+
+/* ============================================================
+   Custom 404 / Coming Soon — Animated Hanging Light & Beam
+   ============================================================ */
+
+@keyframes pendulum-swing {
+  0% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+  100% {
+    transform: rotate(22deg);
+  }
+}
+
+.lamp-pendulum-assembly {
+  transform-origin: 50% 0%;
+  animation: pendulum-swing 4.8s cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-pendulum-assembly {
+    animation: none;
+    transform: rotate(-8deg);
+  }
+}
+
+.notfound-mask-container {
+  position: relative;
+  user-select: none;
+}
+
+.notfound-bg-text {
+  color: #212123;
+}
+
+.notfound-lit-text {
+  color: #f3f3f5;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.55), 0 0 48px rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
