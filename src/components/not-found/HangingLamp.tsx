@@ -2,17 +2,18 @@
 
 export default function HangingLamp() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[850px] justify-center">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-35 flex h-[900px] justify-center overflow-visible">
       {/* 
-        Pendulum Assembly:
-        Swings smoothly and continuously from ceiling pivot (50% 0%)
+        Single Unified Pendulum Assembly:
+        The wire, lamp fixture, and downward light beam are ALL children of this assembly.
+        They share the exact same transform matrix and swing together in 100% perfect physical sync.
       */}
       <div className="lamp-pendulum-assembly relative flex flex-col items-center">
         {/* Top ceiling wire */}
         <div className="h-20 w-[1.5px] bg-gradient-to-b from-neutral-800 via-neutral-500 to-neutral-400 sm:h-24" />
 
         {/* Lamp Fixture matching reference image */}
-        <div className="relative -mt-0.5 flex flex-col items-center">
+        <div className="relative -mt-0.5 z-10 flex flex-col items-center">
           {/* Top socket cap */}
           <div className="h-2.5 w-4 rounded-t-sm bg-gradient-to-r from-neutral-700 via-neutral-400 to-neutral-800" />
 
@@ -96,23 +97,62 @@ export default function HangingLamp() {
               />
             </svg>
 
-            {/* Glowing spotlight center pinpoint under bulb */}
-            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2">
-              <div className="h-2 w-14 rounded-full bg-white opacity-95 blur-[3px]" />
-              <div className="absolute -inset-3 rounded-full bg-amber-100 opacity-60 blur-lg" />
+            {/* Glowing inner aperture highlight strictly at the bottom */}
+            <div className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2">
+              <div className="h-1.5 w-14 rounded-full bg-white opacity-95 blur-[2px]" />
+              <div className="absolute -inset-1 rounded-full bg-amber-100/40 blur-[4px]" />
             </div>
           </div>
         </div>
 
         {/* 
-          Soft, Diffused, Atmospheric Illumination:
-          Zero sharp edges or triangular polygon cuts.
-          Multiple radial layers fade seamlessly into background.
+          Downward Volumetric Light Beam:
+          Physically connected to the bottom of the lamp fixture inside the same assembly.
+          Moves and swings 100% in lockstep with the lamp — never stationary.
+          Uses layered soft blurred gradients that spread downward from the lamp mouth.
         */}
-        <div className="diffused-ambient-spread" />
-        <div className="diffused-light-cone" />
-        <div className="diffused-light-shaft" />
-        <div className="diffused-light-core" />
+        <div className="relative -mt-1 pointer-events-none flex flex-col items-center">
+          {/* Layer 1: Wide soft atmospheric spread */}
+          <div
+            className="absolute top-0 h-[640px] w-[620px] sm:h-[720px] sm:w-[780px]"
+            style={{
+              clipPath: "polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%)",
+              background:
+                "linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 250, 240, 0.22) 22%, rgba(255, 245, 230, 0.08) 54%, rgba(255, 245, 225, 0.02) 80%, rgba(17, 17, 19, 0) 100%)",
+              filter: "blur(28px)",
+              mixBlendMode: "screen",
+            }}
+          />
+
+          {/* Layer 2: Main visible conical light beam */}
+          <div
+            className="absolute top-0 h-[620px] w-[500px] sm:h-[680px] sm:w-[620px]"
+            style={{
+              clipPath: "polygon(42% 0%, 58% 0%, 96% 100%, 4% 100%)",
+              background:
+                "linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 252, 245, 0.38) 20%, rgba(255, 248, 235, 0.15) 50%, rgba(255, 248, 235, 0.03) 78%, rgba(17, 17, 19, 0) 100%)",
+              filter: "blur(14px)",
+              mixBlendMode: "screen",
+            }}
+          />
+
+          {/* Layer 3: Intense inner core beam */}
+          <div
+            className="absolute top-0 h-[500px] w-[340px] sm:h-[560px] sm:w-[420px]"
+            style={{
+              clipPath: "polygon(44% 0%, 56% 0%, 88% 100%, 12% 100%)",
+              background:
+                "linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.50) 18%, rgba(255, 252, 245, 0.20) 44%, rgba(255, 250, 240, 0.04) 75%, rgba(17, 17, 19, 0) 100%)",
+              filter: "blur(8px)",
+              mixBlendMode: "screen",
+            }}
+          />
+
+          {/* Layer 4: Glowing aperture bloom right at the lamp opening */}
+          <div
+            className="absolute -top-1 h-3 w-28 rounded-full bg-white opacity-95 blur-[2px]"
+          />
+        </div>
       </div>
     </div>
   );

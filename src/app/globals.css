@@ -1452,13 +1452,13 @@ html {
 
 @keyframes lamp-pendulum {
   0% {
-    transform: rotate(11deg);
+    transform: rotate(12deg);
   }
   50% {
-    transform: rotate(-11deg);
+    transform: rotate(-12deg);
   }
   100% {
-    transform: rotate(11deg);
+    transform: rotate(12deg);
   }
 }
 
@@ -1468,130 +1468,9 @@ html {
   will-change: transform;
 }
 
-@keyframes text-light-sweep {
-  0% {
-    mask-position: 70% 50%;
-    -webkit-mask-position: 70% 50%;
-  }
-  50% {
-    mask-position: 30% 50%;
-    -webkit-mask-position: 30% 50%;
-  }
-  100% {
-    mask-position: 70% 50%;
-    -webkit-mask-position: 70% 50%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .lamp-pendulum-assembly {
     animation: none;
     transform: rotate(-6deg);
   }
-  .notfound-lit-text {
-    animation: none;
-    mask-position: 45% 50%;
-    -webkit-mask-position: 45% 50%;
-  }
-}
-
-/* 
-  Soft, diffused atmospheric illumination 
-  Multiple layered gradients with heavy gaussian blur, zero hard boundaries
-*/
-.diffused-light-cone {
-  position: absolute;
-  top: 70px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 780px;
-  height: 720px;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 58% 85% at 50% 0%,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 250, 240, 0.16) 28%,
-    rgba(255, 245, 225, 0.08) 52%,
-    rgba(255, 245, 225, 0.02) 74%,
-    rgba(17, 17, 19, 0) 100%
-  );
-  filter: blur(48px);
-  opacity: 0.95;
-}
-
-.diffused-light-shaft {
-  position: absolute;
-  top: 72px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 580px;
-  height: 620px;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 48% 80% at 50% 0%,
-    rgba(255, 255, 255, 0.36) 0%,
-    rgba(255, 252, 244, 0.2) 26%,
-    rgba(255, 248, 232, 0.08) 54%,
-    rgba(17, 17, 19, 0) 90%
-  );
-  filter: blur(34px);
-  mix-blend-mode: screen;
-}
-
-.diffused-light-core {
-  position: absolute;
-  top: 72px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 440px;
-  height: 520px;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 45% 75% at 50% 0%,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(255, 252, 245, 0.22) 32%,
-    rgba(255, 248, 235, 0.06) 65%,
-    rgba(17, 17, 19, 0) 100%
-  );
-  filter: blur(26px);
-}
-
-.diffused-ambient-spread {
-  position: absolute;
-  top: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1080px;
-  height: 820px;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 65% 90% at 50% 0%,
-    rgba(255, 250, 240, 0.12) 0%,
-    rgba(255, 245, 230, 0.05) 45%,
-    rgba(17, 17, 19, 0) 80%
-  );
-  filter: blur(72px);
-}
-
-.notfound-mask-container {
-  position: relative;
-  user-select: none;
-}
-
-.notfound-bg-text {
-  color: #1f1f22;
-}
-
-.notfound-lit-text {
-  color: #f3f3f5;
-  text-shadow: 0 0 28px rgba(255, 255, 255, 0.45), 0 0 56px rgba(255, 255, 255, 0.18);
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse 340px 240px at center, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0) 80%);
-  -webkit-mask-image: radial-gradient(ellipse 340px 240px at center, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0) 80%);
-  mask-size: 200% 200%;
-  -webkit-mask-size: 200% 200%;
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
-  animation: text-light-sweep 5.4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
-  will-change: mask-position, -webkit-mask-position;
 }

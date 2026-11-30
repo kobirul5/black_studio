@@ -48,39 +48,17 @@ export default function NotFound() {
 
   return (
     <div className="relative flex min-h-[calc(100vh-80px)] w-full flex-col items-center justify-center overflow-hidden bg-[#111113] px-4 pt-12 pb-16 text-white selection:bg-neutral-800 selection:text-white">
-      {/* Seamless ambient background vignette */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 25%, rgba(28, 28, 32, 0.45) 0%, rgba(17, 17, 19, 0.95) 70%, #111113 100%)",
-        }}
-      />
-
       {/* 
-        Animated Hanging Light & Diffused Moving Glow:
-        Swings smoothly and naturally with zero sharp edges
+        Animated Hanging Light & Diffused Moving Downward Illumination:
+        Emits strictly downward from the bottom opening with zero light above the lamp
       */}
       <HangingLamp />
 
       {/* Main Content Container */}
-      <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-        {/* COMING SOON Heading with Soft Ambient Lighting Glow */}
-        <div className="notfound-mask-container relative mt-16 sm:mt-24 md:mt-28">
-          {/* Base Dark text matching the reference */}
-          <h1 className="notfound-bg-text text-5xl font-extrabold tracking-[0.08em] sm:text-7xl md:text-8xl lg:text-[104px]">
-            COMING SOON
-          </h1>
-
-          {/* 
-            Illuminated Foreground layer:
-            Subtle, soft gradient glow that dynamically sweeps across the letters
-            in sync with the swinging hanging light
-          */}
-          <h1
-            aria-hidden="true"
-            className="notfound-lit-text pointer-events-none absolute inset-0 text-5xl font-extrabold tracking-[0.08em] sm:text-7xl md:text-8xl lg:text-[104px]"
-          >
+      <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+        {/* COMING SOON Heading matching reference image */}
+        <div className="relative mt-16 select-none sm:mt-24 md:mt-28">
+          <h1 className="text-5xl font-extrabold tracking-[0.08em] text-[#34353a] sm:text-7xl md:text-8xl lg:text-[104px]">
             COMING SOON
           </h1>
         </div>
