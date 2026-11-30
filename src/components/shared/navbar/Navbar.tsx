@@ -3,11 +3,11 @@ import { ChevronDown } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 
 const navigation = [
-  { label: "Home", href: "#top", active: true },
-  { label: "About", href: "#studio" },
-  { label: "Service", href: "#services", hasDropdown: true },
-  { label: "Work", href: "#work" },
-  { label: "Studio", href: "#studio" },
+  { label: "Home", href: "/#top", active: true },
+  { label: "About", href: "/#studio", active: false },
+  { label: "Service", href: "/#services", hasDropdown: true, active: false },
+  { label: "Work", href: "/#work", active: false },
+  { label: "Studio", href: "/#studio", active: false },
 ];
 
 export default function Navbar({ isDarkPage = false }: { isDarkPage?: boolean }) {
@@ -104,7 +104,7 @@ export default function Navbar({ isDarkPage = false }: { isDarkPage?: boolean })
                 ? "bg-white text-black hover:bg-neutral-200"
                 : "bg-black text-white hover:bg-neutral-800 focus-visible:outline-black"
             }`}
-            href="#contact"
+            href="/#contact"
           >
             Contact us
           </Link>

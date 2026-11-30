@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const services = [
   {
@@ -7,13 +8,15 @@ const services = [
     description:
       "Explore a selection of projects where strategy, creativity, and thoughtful design come together to help ambitious brands stand out and grow.",
     action: "Contact Us",
+    href: "#contact",
   },
   {
     name: "Mobile App",
     image: "/appImage/mobile%20app.png",
     description:
       "Explore a selection of projects where strategy, creativity, and thoughtful design come together to help ambitious brands stand out and grow.",
-    action: "Contact Us",
+    action: "Explore Mobile Apps",
+    href: "/services/mobile-apps",
   },
   {
     name: "Webflow Template",
@@ -21,6 +24,7 @@ const services = [
     description:
       "Explore a selection of projects where strategy, creativity, and thoughtful design come together to help ambitious brands stand out and grow.",
     action: "Go To Webflow",
+    href: "/templates/webflow",
   },
   {
     name: "Shopify Apps",
@@ -28,6 +32,7 @@ const services = [
     description:
       "Explore a selection of projects where strategy, creativity, and thoughtful design come together to help ambitious brands stand out and grow.",
     action: "Go To Shopify",
+    href: "/apps/shopify",
   },
 ];
 
@@ -56,9 +61,9 @@ export default function ServicesSection() {
               <p className="max-w-sm self-end text-sm leading-5 text-neutral-500">
                 {service.description}
               </p>
-              <a className="button-dark mt-5 self-start" href="#contact">
+              <Link className="button-dark mt-5 self-start" href={service.href}>
                 {service.action} <span aria-hidden="true">→</span>
-              </a>
+              </Link>
             </div>
           </article>
         ))}
