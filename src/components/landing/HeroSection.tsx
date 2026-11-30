@@ -1,5 +1,5 @@
 import Link from "next/link";
-import HeroArtwork from "./HeroArtwork";
+import Image from "next/image";
 
 export default function HeroSection() {
   return (
@@ -9,14 +9,16 @@ export default function HeroSection() {
           <p className="hero-brand">© Black Design Studio</p>
 
           <p className="hero-intro-copy">
-            We are an award winning
+            <span className="font-bold" >We are an award winning</span>
             <br />
-            brand design and development
+            <span className="font-bold" >brand design </span>
+            and development
             <br />
             agency in world
           </p>
 
-          <h1>
+          <h1  >
+            <span className="ml-18"></span>
             Where Bold Ideas
             <br />
             Become Powerful Digital
@@ -37,8 +39,15 @@ export default function HeroSection() {
           </a>
         </div>
 
-        <div className="hero-art">
-          <HeroArtwork idPrefix="main-hero" />
+        <div className="hero-art relative w-full">
+          <Image
+            alt="Black Design Studio showcase"
+            className="h-auto w-full object-cover"
+            fill
+            priority
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 95vw, 1440px"
+            src="/hero_image/hero_image.png"
+          />
         </div>
       </div>
     </section>
