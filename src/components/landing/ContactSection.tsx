@@ -1,4 +1,4 @@
-import HeroArtwork from "./HeroArtwork";
+import Image from "next/image";
 
 export default function ContactSection() {
   return (
@@ -13,8 +13,14 @@ export default function ContactSection() {
             Contact us
           </a>
         </div>
-        <div className="hero-art min-h-64 md:min-h-[420px]" aria-hidden="true">
-          <HeroArtwork idPrefix="contact-hero" />
+        <div className="relative min-h-[300px] sm:min-h-[380px] md:min-h-[440px] overflow-hidden rounded-r-[24px]">
+          <Image
+            alt="Black Design Studio showcase"
+            className="object-cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            src="/hero_image/hero_image.png"
+          />
         </div>
       </div>
     </section>
