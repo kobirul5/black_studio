@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Black Design Studio
 
-## Getting Started
+An award-winning agency portfolio and interactive web experience crafted with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, and custom SVG animations.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🌟 Key Features
+
+- **Modern Hero Experience**: Dynamic split typography, subtle SVG gradient artwork, and brand identity.
+- **Collaborator Showcase**: Interactive logo carousel displaying strategic enterprise partnerships.
+- **Service Cards & Interactive Stack**: Curated services showcase with clean card layouts and deep-link navigation.
+- **Circular Reveal Project Gallery**: Smooth animated reveal container showcasing client deliverables and featured work.
+- **Interactive Video & Values Section**: Scroll-triggered video integration demonstrating design craft and agency ethos.
+- **Dynamic Interactive Journal**: Expandable editorial article cards with hover states and rich media.
+- **Client Testimonials & Accordion FAQ**: Carousel testimonials with animated controls and accessible questions section.
+- **Atmospheric Custom 404 / Coming Soon Experience**:
+  - Realistic volumetric hanging light with physics-based pendulum swinging animation (`±26°` sine-wave easing).
+  - Synchronized downward conical light beam diffusion with soft Gaussian blurring.
+  - Interactive live countdown timer, waitlist input form, and social proof avatars.
+  - Seamless dark chrome integration with automated background theme switching.
+- **Smart Navigation & Routing**: Sticky blurred glass navbar, mobile drawer, smooth section scrolling, and global catch-all 404 routing.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Framework** | [Next.js 16](https://nextjs.org/) (App Router & Turbopack) |
+| **Language** | [TypeScript 5](https://www.typescriptlang.org/) |
+| **UI Library** | [React 19](https://react.dev/) |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) & [tw-animate-css](https://github.com/) |
+| **Icons & Primitives** | [Lucide React](https://lucide.dev/), [@base-ui/react](https://base-ui.com/) |
+| **Package Manager** | [Bun](https://bun.sh/) / [npm](https://www.npmjs.com/) |
+
+---
+
+## 📂 Project Structure
+
+```text
+black_studio/
+├── public/                     # Static assets, portfolio imagery, and project graphics
+│   ├── appImage/               # Service & application preview assets
+│   ├── become/                 # Featured work gallery assets
+│   ├── favicon.ico
+│   └── favicon.svg
+├── src/
+│   ├── app/
+│   │   ├── globals.css         # Global design tokens, pendulum keyframes, and utilities
+│   │   ├── layout.tsx          # Root layout with Geist font configuration
+│   │   ├── page.tsx            # Landing page assembling all studio sections
+│   │   └── not-found.tsx       # Custom animated 404 / Coming Soon experience
+│   └── components/
+│       ├── landing/            # Core landing page sections
+│       │   ├── CircularRevealSection.tsx
+│       │   ├── ContactSection.tsx
+│       │   ├── FaqSection.tsx
+│       │   ├── HeroArtwork.tsx
+│       │   ├── HeroSection.tsx
+│       │   ├── JournalSection.tsx
+│       │   ├── PartnersSection.tsx
+│       │   ├── ProjectGallerySection.tsx
+│       │   ├── ScrollTriggeredVideo.tsx
+│       │   ├── ServicesSection.tsx
+│       │   ├── TestimonialSection.tsx
+│       │   └── ValuesSection.tsx
+│       ├── not-found/          # 404 page components
+│       │   └── HangingLamp.tsx # Volumetric SVG lamp fixture & light diffusion beam
+│       └── shared/             # Layout navigation and footer chrome
+│           ├── AppChrome.tsx   # Context-aware layout wrapper with route theme detection
+│           ├── Footer.tsx      # Comprehensive site footer with deep links
+│           └── navbar/
+│               ├── MobileMenu.tsx
+│               └── Navbar.tsx  # Sticky glassmorphism header
+├── package.json
+├── tsconfig.json
+└── next.config.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerequisites
 
-## Learn More
+Ensure you have [Node.js](https://nodejs.org/) (v20+ recommended) and [npm](https://www.npmjs.com/) or [Bun](https://bun.sh/) installed.
 
-To learn more about Next.js, take a look at the following resources:
+### Installation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/black_studio.git
+   cd black_studio
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Install dependencies:
+   ```bash
+   npm install
+   # or
+   bun install
+   ```
 
-## Deploy on Vercel
+3. Run the development server:
+   ```bash
+   npm run dev
+   # or
+   bun dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🏗️ Available Scripts
+
+- `npm run dev`: Starts the Next.js development server with Turbopack.
+- `npm run build`: Compiles and produces an optimized production build.
+- `npm run start`: Runs the compiled production server.
+- `npm run lint`: Runs ESLint across all files.
+
+---
+
+## 🎨 Design & Animation Architecture
+
+### Volumetric Hanging Lamp Animation
+The custom 404 experience utilizes a unified SVG and CSS architecture:
+- **Pendulum Easing**: Driven by `@keyframes lamp-pendulum` with custom cubic-bezier timing (`cubic-bezier(0.37, 0, 0.63, 1)`) to simulate authentic gravitational deceleration at the oscillation endpoints (`±26°`).
+- **Synchronous Transformation**: The light beam SVG is embedded within the pendulum assembly DOM tree, guaranteeing zero latency, tearing, or detachment during swinging.
+- **Volumetric Light Diffusion**: Uses layered SVG linear gradients, clipping boundaries, and `feGaussianBlur` filtering (`stdDeviation="16"`) to cast a soft downward cone with zero backward bleed.
+
+---
+
+## 📄 License
+
+This project is created for portfolio presentation and demonstration purposes. All rights reserved by **Black Design Studio**.
