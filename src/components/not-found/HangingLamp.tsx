@@ -139,9 +139,9 @@ export default function HangingLamp() {
             </defs>
 
             <g clipPath="url(#lamp-bottom-clip)">
-              {/* Volumetric light cone spreading widely at the bottom */}
+              {/* Volumetric light cone: starts narrow at the lamp aperture and spreads widely downward */}
               <polygon
-                points="320,1 460,1 710,540 70,540"
+                points="355,1 425,1 710,540 70,540"
                 fill="url(#lamp-beam-grad)"
                 filter="url(#beam-soft-edge)"
               />
@@ -150,8 +150,8 @@ export default function HangingLamp() {
               <ellipse
                 cx="390"
                 cy="1"
-                rx="68"
-                ry="6"
+                rx="36"
+                ry="4"
                 fill="#ffffff"
                 opacity="0.9"
                 filter="url(#beam-soft-edge)"
