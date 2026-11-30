@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const articles = [
   { date: "January 26, 2025", title: "The Psychology of Color in Branding", description: "Colors influence emotions and decisions. Here's how to use them strategically in branding.", image: "photo-1534528741775-53994a69daeb" },
@@ -28,7 +29,7 @@ export default function JournalSection() {
             <span>, and </span>
             <strong>industry insights.</strong>
           </p>
-          <a className="button-dark journal-heading-button" href="#journal">See all articles</a>
+          <Link className="button-dark journal-heading-button" href="/journal">See all articles</Link>
         </div>
         <div
           className="journal-grid"
@@ -84,6 +85,12 @@ export default function JournalSection() {
                   <time>{article.date}</time>
                   <h3>{article.title}</h3>
                   <p>{article.description}</p>
+                  <Link
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white underline mt-2"
+                    href={`/journal/${encodeURIComponent(article.title.toLowerCase().replace(/\s+/g, "-"))}`}
+                  >
+                    Read article ↗
+                  </Link>
                 </div>
               </article>
             );

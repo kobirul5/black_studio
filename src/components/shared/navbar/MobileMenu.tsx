@@ -45,7 +45,7 @@ export default function MobileMenu({ items }: { items: NavigationItem[] }) {
           ))}
           <Link
             className="mt-2 block rounded-xl bg-black px-4 py-2.5 text-center text-sm font-medium text-white sm:hidden"
-            href="#contact"
+            href="/#contact"
             onClick={closeMenu}
           >
             Contact us

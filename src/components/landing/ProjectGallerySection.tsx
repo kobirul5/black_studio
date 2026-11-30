@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import CircularRevealSection from "@/components/landing/CircularRevealSection";
 
 const projects = [
@@ -27,8 +28,9 @@ export default function ProjectGallerySection() {
           </div>
           <div className="featured-work-grid mt-10">
             {projects.map((project, index) => (
-              <article
-                className={`featured-work-card ${index % 2 === 1 ? "featured-work-card-info-top" : ""}`}
+              <Link
+                href={`/work/${project.title.toLowerCase().replace(/\s+/g, "-")}`}
+                className={`featured-work-card group block ${index % 2 === 1 ? "featured-work-card-info-top" : ""}`}
                 key={`${project.title}-${index}`}
               >
                 <div className="featured-work-info">
@@ -41,14 +43,14 @@ export default function ProjectGallerySection() {
                 <div className="gallery-image relative">
                   <Image
                     alt={`${project.title} project preview ${index + 1}`}
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                     fill
                     sizes="(max-width: 640px) 100vw, 50vw"
                     src={project.image}
                   />
                   <span aria-hidden="true" className="gallery-arrow">↗</span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

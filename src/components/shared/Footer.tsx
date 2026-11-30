@@ -31,21 +31,21 @@ export default function Footer() {
           <div>
             <p className="eyebrow text-white/45">Services</p>
             <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
-              <Link className="footer-link" href="#services">Webflow</Link>
-              <Link className="footer-link" href="#services">Branding</Link>
-              <Link className="footer-link" href="#services">Marketing</Link>
-              <Link className="footer-link" href="#services">Mobile App</Link>
+              <Link className="footer-link" href="/services/webflow">Webflow</Link>
+              <Link className="footer-link" href="/services/branding">Branding</Link>
+              <Link className="footer-link" href="/services/marketing">Marketing</Link>
+              <Link className="footer-link" href="/services/mobile-apps">Mobile App</Link>
             </div>
           </div>
           <div>
             <p className="eyebrow text-white/45">Quick Links</p>
             <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
-              <Link className="footer-link" href="#journal">Blog</Link>
+              <Link className="footer-link" href="/blog">Blog</Link>
               <Link className="footer-link" href="#studio">About</Link>
-              <Link className="footer-link" href="#journal">pricing</Link>
-              <Link className="footer-link" href="#studio">Careers</Link>
+              <Link className="footer-link" href="/pricing">Pricing</Link>
+              <Link className="footer-link" href="/careers">Careers</Link>
               <Link className="footer-link" href="#contact">Contact</Link>
-              <Link className="footer-link" href="#work">Case Studies</Link>
+              <Link className="footer-link" href="/case-studies">Case Studies</Link>
             </div>
           </div>
           <div>
