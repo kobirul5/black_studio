@@ -47,44 +47,39 @@ export default function NotFound() {
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#101012] px-4 pt-24 pb-16 text-white selection:bg-neutral-800 selection:text-white">
-      {/* Background radial vignette */}
+    <div className="relative flex min-h-[calc(100vh-80px)] w-full flex-col items-center justify-center overflow-hidden bg-[#111113] px-4 pt-12 pb-16 text-white selection:bg-neutral-800 selection:text-white">
+      {/* Seamless ambient background vignette */}
       <div
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 30%, rgba(28, 28, 32, 0.4) 0%, rgba(14, 14, 16, 0.95) 75%, #0d0d0f 100%)",
+            "radial-gradient(ellipse 80% 60% at 50% 25%, rgba(28, 28, 32, 0.45) 0%, rgba(17, 17, 19, 0.95) 70%, #111113 100%)",
         }}
       />
 
       {/* 
-        Animated Hanging Light & Moving Beam:
-        Swings smoothly from left to right and right to left
+        Animated Hanging Light & Diffused Moving Glow:
+        Swings smoothly and naturally with zero sharp edges
       */}
       <HangingLamp />
 
       {/* Main Content Container */}
       <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-        {/* COMING SOON Heading with Dual-layer Lighting Effect */}
+        {/* COMING SOON Heading with Soft Ambient Lighting Glow */}
         <div className="notfound-mask-container relative mt-16 sm:mt-24 md:mt-28">
-          {/* Base Dark/Subtle layer */}
+          {/* Base Dark text matching the reference */}
           <h1 className="notfound-bg-text text-5xl font-extrabold tracking-[0.08em] sm:text-7xl md:text-8xl lg:text-[104px]">
             COMING SOON
           </h1>
 
           {/* 
             Illuminated Foreground layer:
-            The glowing light beam reflects dynamically as the lamp swings
+            Subtle, soft gradient glow that dynamically sweeps across the letters
+            in sync with the swinging hanging light
           */}
           <h1
             aria-hidden="true"
             className="notfound-lit-text pointer-events-none absolute inset-0 text-5xl font-extrabold tracking-[0.08em] sm:text-7xl md:text-8xl lg:text-[104px]"
-            style={{
-              maskImage:
-                "radial-gradient(ellipse 480px 240px at 50% 35%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0) 80%)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 480px 240px at 50% 35%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0) 80%)",
-            }}
           >
             COMING SOON
           </h1>
@@ -141,7 +136,7 @@ export default function NotFound() {
         {/* Waitlist Subscription Bar */}
         <form
           onSubmit={handleSubmit}
-          className="mt-12 flex w-full max-w-[390px] items-center rounded-full border border-neutral-800 bg-[#151517]/85 p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.5)] backdrop-blur-md transition-all focus-within:border-neutral-600 sm:mt-14"
+          className="mt-12 flex w-full max-w-[390px] items-center rounded-full border border-neutral-800 bg-[#161619]/90 p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.5)] backdrop-blur-md transition-all focus-within:border-neutral-600 sm:mt-14"
         >
           {/* Mail icon */}
           <div className="pl-3.5 pr-2 text-neutral-400">

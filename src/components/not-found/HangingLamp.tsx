@@ -2,24 +2,24 @@
 
 export default function HangingLamp() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[640px] justify-center overflow-hidden">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[850px] justify-center">
       {/* 
-        Pendulum Assembly 
-        Pivots from the ceiling (50% 0%) and swings continuously.
+        Pendulum Assembly:
+        Swings smoothly and continuously from ceiling pivot (50% 0%)
       */}
       <div className="lamp-pendulum-assembly relative flex flex-col items-center">
         {/* Top ceiling wire */}
-        <div className="h-16 w-[2px] bg-gradient-to-b from-neutral-700 via-neutral-500 to-neutral-400 sm:h-20" />
+        <div className="h-20 w-[1.5px] bg-gradient-to-b from-neutral-800 via-neutral-500 to-neutral-400 sm:h-24" />
 
         {/* Lamp Fixture matching reference image */}
         <div className="relative -mt-0.5 flex flex-col items-center">
           {/* Top socket cap */}
-          <div className="h-2.5 w-4 rounded-t-sm bg-gradient-to-r from-neutral-600 via-neutral-400 to-neutral-700" />
+          <div className="h-2.5 w-4 rounded-t-sm bg-gradient-to-r from-neutral-700 via-neutral-400 to-neutral-800" />
 
           {/* Lamp cone shade */}
           <div className="relative">
             <svg
-              className="h-20 w-36 drop-shadow-[0_10px_20px_rgba(0,0,0,0.85)] sm:h-24 sm:w-44"
+              className="h-20 w-36 drop-shadow-[0_16px_32px_rgba(0,0,0,0.9)] sm:h-24 sm:w-44"
               viewBox="0 0 160 85"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -68,7 +68,7 @@ export default function HangingLamp() {
                 fill="url(#shade-sheen)"
               />
 
-              {/* Lower Oval Opening showing warm underside & rim */}
+              {/* Lower Oval Opening */}
               <ellipse
                 cx="80"
                 cy="72"
@@ -79,7 +79,7 @@ export default function HangingLamp() {
                 strokeWidth="1.2"
               />
 
-              {/* Inner glowing edge/lip matching reference */}
+              {/* Inner glowing lip matching reference */}
               <path
                 d="M 12 73 Q 80 83 148 73 Q 80 80 12 73 Z"
                 fill="url(#rim-glow)"
@@ -96,37 +96,23 @@ export default function HangingLamp() {
               />
             </svg>
 
-            {/* Glowing spotlight center pinpoint */}
+            {/* Glowing spotlight center pinpoint under bulb */}
             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2">
-              <div className="h-2 w-12 rounded-full bg-white opacity-90 blur-[2px]" />
-              <div className="absolute -inset-2 rounded-full bg-amber-100 opacity-60 blur-md" />
+              <div className="h-2 w-14 rounded-full bg-white opacity-95 blur-[3px]" />
+              <div className="absolute -inset-3 rounded-full bg-amber-100 opacity-60 blur-lg" />
             </div>
           </div>
         </div>
 
         {/* 
-          Radiating Light Beam:
-          Trapezoidal cone spreading downwards from the lamp opening.
+          Soft, Diffused, Atmospheric Illumination:
+          Zero sharp edges or triangular polygon cuts.
+          Multiple radial layers fade seamlessly into background.
         */}
-        <div
-          className="relative -mt-2 h-[520px] w-[580px] sm:h-[620px] sm:w-[740px]"
-          style={{
-            clipPath: "polygon(43% 0%, 57% 0%, 100% 100%, 0% 100%)",
-            background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.22) 24%, rgba(255, 255, 255, 0.08) 58%, rgba(255, 255, 255, 0) 100%)",
-            filter: "blur(20px)",
-          }}
-        />
-
-        {/* Soft atmospheric ambient core glow */}
-        <div
-          className="absolute top-20 h-[480px] w-[360px] rounded-full sm:h-[580px] sm:w-[480px]"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 15%, rgba(255, 250, 235, 0.28) 0%, rgba(255, 255, 255, 0.12) 35%, rgba(255, 255, 255, 0) 70%)",
-            filter: "blur(32px)",
-          }}
-        />
+        <div className="diffused-ambient-spread" />
+        <div className="diffused-light-cone" />
+        <div className="diffused-light-shaft" />
+        <div className="diffused-light-core" />
       </div>
     </div>
   );

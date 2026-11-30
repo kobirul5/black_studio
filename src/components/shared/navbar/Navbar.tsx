@@ -10,23 +10,29 @@ const navigation = [
   { label: "Studio", href: "#studio" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ isDarkPage = false }: { isDarkPage?: boolean }) {
   return (
     <header className="sticky top-0 z-50 mx-auto w-full max-w-[1440px] px-5 pt-3 pb-1 sm:px-8 lg:px-12">
       <nav
         aria-label="Main navigation"
-        className="flex h-14 w-full items-center justify-between rounded-[22px] bg-white px-4 shadow-[0_4px_24px_rgba(0,0,0,0.06)] ring-1 ring-black/5 sm:h-16 sm:px-6 lg:px-8"
+        className={`flex h-14 w-full items-center justify-between rounded-[22px] px-4 shadow-[0_4px_24px_rgba(0,0,0,0.06)] ring-1 transition-colors sm:h-16 sm:px-6 lg:px-8 ${
+          isDarkPage
+            ? "border border-white/10 bg-[#161619]/90 text-white backdrop-blur-xl ring-white/5"
+            : "bg-white text-black ring-black/5"
+        }`}
       >
         {/* Brand Logo & Name */}
         <Link
           aria-label="Black Design Studio home"
-          className="inline-flex items-center gap-2.5 rounded-lg text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+          className={`inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
+            isDarkPage ? "text-white" : "text-black"
+          }`}
           href="/"
         >
           {/* Asterisk / Starburst Logo */}
           <svg
             aria-hidden="true"
-            className="size-7 shrink-0 text-black sm:size-8"
+            className={`size-7 shrink-0 sm:size-8 ${isDarkPage ? "text-white" : "text-black"}`}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -49,10 +55,18 @@ export default function Navbar() {
           </svg>
 
           <div className="flex flex-col leading-tight">
-            <span className="text-[13px] font-bold tracking-tight text-neutral-900 sm:text-sm">
+            <span
+              className={`text-[13px] font-bold tracking-tight sm:text-sm ${
+                isDarkPage ? "text-white" : "text-neutral-900"
+              }`}
+            >
               Black Design
             </span>
-            <span className="text-[9px] font-semibold tracking-wider text-neutral-500 uppercase sm:text-[10px]">
+            <span
+              className={`text-[9px] font-semibold tracking-wider uppercase sm:text-[10px] ${
+                isDarkPage ? "text-neutral-400" : "text-neutral-500"
+              }`}
+            >
               STUDIO
             </span>
           </div>
@@ -62,8 +76,12 @@ export default function Navbar() {
         <div className="hidden items-center gap-7 lg:gap-8 md:flex">
           {navigation.map((item) => (
             <Link
-              className={`inline-flex items-center gap-1 text-[13px] transition-colors hover:text-black ${
-                item.active
+              className={`inline-flex items-center gap-1 text-[13px] transition-colors ${
+                isDarkPage
+                  ? item.active
+                    ? "font-bold text-white"
+                    : "font-normal text-neutral-400 hover:text-white"
+                  : item.active
                   ? "font-bold text-neutral-900"
                   : "font-normal text-neutral-400 hover:text-neutral-700"
               }`}
@@ -81,7 +99,11 @@ export default function Navbar() {
         {/* Right Action Buttons */}
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            className="hidden items-center justify-center rounded-xl bg-black px-5 py-2.5 text-[12px] font-semibold text-white transition-all hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:inline-flex"
+            className={`hidden items-center justify-center rounded-xl px-5 py-2.5 text-[12px] font-semibold transition-all sm:inline-flex ${
+              isDarkPage
+                ? "bg-white text-black hover:bg-neutral-200"
+                : "bg-black text-white hover:bg-neutral-800 focus-visible:outline-black"
+            }`}
             href="#contact"
           >
             Contact us
