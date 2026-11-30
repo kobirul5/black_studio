@@ -113,42 +113,42 @@ export default function HangingLamp() {
         <div className="relative -mt-1 pointer-events-none flex flex-col items-center">
           <svg
             className="pointer-events-none"
-            width="560"
-            height="520"
-            viewBox="0 0 560 520"
+            width="780"
+            height="560"
+            viewBox="0 0 780 560"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             style={{ mixBlendMode: "screen", overflow: "visible" }}
           >
             <defs>
-              <linearGradient id="lamp-beam-grad" x1="280" y1="0" x2="280" y2="490" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.65" />
-                <stop offset="14%" stopColor="#fffaf0" stopOpacity="0.45" />
-                <stop offset="38%" stopColor="#f5f0e6" stopOpacity="0.22" />
-                <stop offset="68%" stopColor="#e8e2d5" stopOpacity="0.07" />
+              <linearGradient id="lamp-beam-grad" x1="390" y1="0" x2="390" y2="540" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.75" />
+                <stop offset="12%" stopColor="#fffaf0" stopOpacity="0.5" />
+                <stop offset="35%" stopColor="#f5f0e6" stopOpacity="0.25" />
+                <stop offset="65%" stopColor="#e8e2d5" stopOpacity="0.09" />
                 <stop offset="100%" stopColor="#111113" stopOpacity="0" />
               </linearGradient>
 
-              <filter id="beam-soft-edge" x="-20%" y="-10%" width="140%" height="130%">
-                <feGaussianBlur stdDeviation="12" />
+              <filter id="beam-soft-edge" x="-30%" y="-10%" width="160%" height="130%">
+                <feGaussianBlur stdDeviation="16" />
               </filter>
 
               <clipPath id="lamp-bottom-clip">
-                <rect x="-100" y="0" width="760" height="600" />
+                <rect x="-150" y="0" width="1080" height="650" />
               </clipPath>
             </defs>
 
             <g clipPath="url(#lamp-bottom-clip)">
-              {/* Single soft conical volumetric light shaft */}
+              {/* Volumetric light cone spreading widely at the bottom */}
               <polygon
-                points="210,1 350,1 460,490 100,490"
+                points="320,1 460,1 710,540 70,540"
                 fill="url(#lamp-beam-grad)"
                 filter="url(#beam-soft-edge)"
               />
 
               {/* Soft aperture emission hotspot at lamp mouth */}
               <ellipse
-                cx="280"
+                cx="390"
                 cy="1"
                 rx="68"
                 ry="6"

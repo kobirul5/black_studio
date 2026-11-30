@@ -1452,19 +1452,19 @@ html {
 
 @keyframes lamp-pendulum {
   0% {
-    transform: rotate(8deg);
+    transform: rotate(18deg);
   }
   50% {
-    transform: rotate(-8deg);
+    transform: rotate(-18deg);
   }
   100% {
-    transform: rotate(8deg);
+    transform: rotate(18deg);
   }
 }
 
 .lamp-pendulum-assembly {
   transform-origin: 50% 0%;
-  animation: lamp-pendulum 5.4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  animation: lamp-pendulum 5.8s cubic-bezier(0.42, 0, 0.58, 1) infinite;
   will-change: transform;
 }
 
