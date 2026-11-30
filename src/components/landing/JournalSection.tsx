@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 
 const articles = [
-  { date: "January 26, 2025", title: "The Psychology of Color in Branding", description: "Colors influence emotions and decisions. Here's how to use them strategically in branding.", image: "photo-1534528741775-53994a69daeb" },
-  { date: "January 26, 2025", title: "Quality Partnership", description: "We are an award winning brand design and development agency in world. We are an award winning brand design and development agency in world", image: "photo-1521737711867-e3b97375f902" },
-  { date: "January 26, 2025", title: "The Psychology of Color in Branding", description: "Colors influence emotions and decisions. Here's how to use them strategically in branding.", image: "photo-1534528741775-53994a69daeb" },
+  { date: "January 26, 2025", title: "The Psychology of Color in Branding", description: "Colors influence emotions and decisions. Here's how to use them strategically in branding.", image: "/journal/woman.jpg" },
+  { date: "January 26, 2025", title: "Quality Partnership", description: "We are an award winning brand design and development agency in world. We are an award winning brand design and development agency in world", image: "/journal/work.jpg" },
+  { date: "January 26, 2025", title: "Brand Identity Evolution", description: "How modern digital brands evolve their identities through typography, motion, and visual clarity.", image: "/journal/woman.jpg" },
 ];
 
 export default function JournalSection() {
@@ -55,7 +55,7 @@ export default function JournalSection() {
                   className="journal-avatar"
                   role="img"
                   style={{
-                    backgroundImage: `url(https://images.unsplash.com/${article.image}?auto=format&fit=crop&w=900&q=85)`,
+                    backgroundImage: `url(${article.image})`,
                   }}
                 />
 
