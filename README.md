@@ -6,12 +6,13 @@ An award-winning agency portfolio and interactive web experience crafted with **
 
 ## 🌟 Key Features
 
-- **Modern Hero Experience**: Dynamic split typography, subtle SVG gradient artwork, and brand identity.
+- **Modern Hero Experience**: Dynamic split typography, responsive high-resolution studio showcase imagery, and brand identity.
 - **Collaborator Showcase**: Interactive logo carousel displaying strategic enterprise partnerships.
 - **Service Cards & Interactive Stack**: Curated services showcase with clean card layouts and deep-link navigation.
 - **Circular Reveal Project Gallery**: Smooth animated reveal container showcasing client deliverables and featured work.
 - **Interactive Video & Values Section**: Scroll-triggered video integration demonstrating design craft and agency ethos.
-- **Dynamic Interactive Journal**: Expandable editorial article cards with hover states and rich media.
+- **Dynamic Interactive Journal**: Expandable editorial article cards powered by local high-res photography (`public/journal/`) with hover micro-interactions.
+- **Contact Showcase**: Integrated call-to-action banner with coordinated agency imagery.
 - **Client Testimonials & Accordion FAQ**: Carousel testimonials with animated controls and accessible questions section.
 - **Atmospheric Custom 404 / Coming Soon Experience**:
   - Realistic volumetric hanging light with physics-based pendulum swinging animation (`±26°` sine-wave easing).
@@ -42,6 +43,9 @@ black_studio/
 ├── public/                     # Static assets, portfolio imagery, and project graphics
 │   ├── appImage/               # Service & application preview assets
 │   ├── become/                 # Featured work gallery assets
+│   ├── hero_image/             # High-resolution hero & contact showcase imagery
+│   ├── journal/                # Editorial article media assets
+│   ├── studio-scroll-video.mp4 # Video asset for values reveal section
 │   ├── favicon.ico
 │   └── favicon.svg
 ├── src/
