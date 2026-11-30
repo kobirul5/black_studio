@@ -5,7 +5,7 @@ export default function HeroSection() {
   return (
     <section className="studio-hero mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12" id="top">
       <div className="hero-layout">
-        <div className="hero-intro xl:min-h-[524px]">
+        <div className="hero-intro">
           <p className="hero-brand">© Black Design Studio</p>
 
           <p className="hero-intro-copy">
@@ -39,13 +39,13 @@ export default function HeroSection() {
           </a>
         </div>
 
-        <div className="hero-art relative">
+        <div className="hero-art relative w-full">
           <Image
             alt="Black Design Studio showcase"
-            className="object-cover"
+            className="h-auto w-full object-cover"
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 55vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 95vw, 1440px"
             src="/hero_image/hero_image.png"
           />
         </div>
