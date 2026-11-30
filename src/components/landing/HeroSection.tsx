@@ -5,18 +5,20 @@ export default function HeroSection() {
   return (
     <section className="studio-hero mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12" id="top">
       <div className="hero-layout">
-        <div className="hero-intro">
+        <div className="hero-intro xl:min-h-[524px]">
           <p className="hero-brand">© Black Design Studio</p>
 
           <p className="hero-intro-copy">
-            We are an award winning
+            <span className="font-bold" >We are an award winning</span>
             <br />
-            brand design and development
+            <span className="font-bold" >brand design </span>
+            and development
             <br />
             agency in world
           </p>
 
-          <h1>
+          <h1  >
+            <span className="ml-18"></span>
             Where Bold Ideas
             <br />
             Become Powerful Digital

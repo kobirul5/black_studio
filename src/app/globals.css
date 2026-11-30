@@ -1333,8 +1333,9 @@ html {
   }
 
   .hero-art {
-    aspect-ratio: 2.25 / 1;
-    border-radius: 10px;
+    aspect-ratio: 16 / 9;
+    min-height: 420px;
+    border-radius: 14px;
   }
 
   .work-row {
@@ -1402,7 +1403,7 @@ html {
   }
 
   .hero-art {
-    height: clamp(300px, 26vw, 380px);
+    height: clamp(480px, 42vw, 680px);
     aspect-ratio: auto;
   }
 }
