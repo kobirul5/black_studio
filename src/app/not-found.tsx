@@ -57,7 +57,7 @@ export default function NotFound() {
       {/* Main Content Container */}
       <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
         {/* COMING SOON Heading matching reference image */}
-        <div className="relative mt-16 select-none sm:mt-24 md:mt-28">
+        <div className="relative mt-24 select-none sm:mt-40 md:mt-36 lg:mt-40">
           <h1 className="bg-gradient-to-r from-[#2c2d32] via-[#f0f0f5] to-[#242529] bg-clip-text text-5xl font-extrabold tracking-[0.08em] text-transparent sm:text-7xl md:text-8xl lg:text-[104px]">
             COMING SOON
           </h1>
