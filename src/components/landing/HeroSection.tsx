@@ -1,5 +1,5 @@
 import Link from "next/link";
-import HeroArtwork from "./HeroArtwork";
+import Image from "next/image";
 
 export default function HeroSection() {
   return (
@@ -37,8 +37,15 @@ export default function HeroSection() {
           </a>
         </div>
 
-        <div className="hero-art">
-          <HeroArtwork idPrefix="main-hero" />
+        <div className="hero-art relative">
+          <Image
+            alt="Black Design Studio showcase"
+            className="object-cover"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 55vw"
+            src="/hero_image/hero_image.png"
+          />
         </div>
       </div>
     </section>
